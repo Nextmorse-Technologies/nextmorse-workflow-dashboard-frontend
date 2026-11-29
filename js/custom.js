@@ -26,6 +26,7 @@ NOTE: This file contains all scripts for the actual Template.
 :: Shuffle
 :: Pricing Tabs
 :: Back to top
+:: WhatsApp Button
 
 ======================================
 [ End table content ]
@@ -377,6 +378,26 @@ POTENZA.pricingtabs = function () {
     });
   }
 
+  /****************************************************
+       WhatsApp Button
+  ****************************************************/
+  POTENZA.whatsappButton = function () {
+    // Floating WhatsApp button for customer service and support.
+    // Opens WhatsApp to the Nextmorse number +977 984-3714666.
+    if ($('#whatsapp-float').length) return;
+    var $btn = $('<a>', {
+      id: 'whatsapp-float',
+      'class': 'whatsapp-float',
+      href: 'https://wa.me/9779843714666?text=' + encodeURIComponent('Hello Nextmorse, I need support.'),
+      target: '_blank',
+      rel: 'noopener',
+      title: 'Chat with Nextmorse on WhatsApp — customer service and support',
+      'aria-label': 'Chat with Nextmorse on WhatsApp for customer service and support',
+      html: '<i class="fab fa-whatsapp"></i><span>Chat with us</span>'
+    });
+    $('body').append($btn);
+  };
+
 
 /****************************************************
      POTENZA Window load and functions
@@ -394,6 +415,7 @@ POTENZA.pricingtabs = function () {
     POTENZA.counters(),
     POTENZA.dropdownmenu(),
     POTENZA.goToTop(),
+    POTENZA.whatsappButton(),
     POTENZA.countdownTimer(),
     POTENZA.mediaPopups(),
     POTENZA.pricingtabs(),

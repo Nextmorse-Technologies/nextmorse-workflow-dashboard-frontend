@@ -1,0 +1,131 @@
+-- website.sqlite — the public website data for nextmorse.com.
+-- A standalone SQLite file, separate from the dashboard's database.sql
+-- (which holds the business records: invoices, receipts, clients).
+-- This file holds ONLY publicly available data for advertisement:
+-- the public-facing website content, with SEO fields on every item
+-- so the website (and search engines) can read it.
+--
+-- Status values: 'published' = real, live content; 'filler' = the
+-- page/item exists on the site but its text is still template filler,
+-- not real Nextmorse content. Filler rows are kept so the site's
+-- current state is recorded, and so they can be replaced with real
+-- content without a schema change.
+
+CREATE TABLE pages (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  url TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  meta_title TEXT NOT NULL,
+  meta_description TEXT NOT NULL,
+  meta_keywords TEXT,
+  h1 TEXT,
+  status TEXT NOT NULL DEFAULT 'published',
+  created_at TEXT NOT NULL DEFAULT (datetime('now')),
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+);
+
+CREATE TABLE services (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  short_description TEXT,
+  description TEXT,
+  icon TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  meta_title TEXT,
+  meta_description TEXT,
+  meta_keywords TEXT,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE packages (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  name TEXT NOT NULL,
+  package_group TEXT NOT NULL,
+  description TEXT,
+  monthly_price REAL,
+  monthly_currency TEXT,
+  yearly_price REAL,
+  yearly_currency TEXT,
+  monthly_usd REAL,
+  yearly_usd REAL,
+  featured INTEGER NOT NULL DEFAULT 0,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  meta_title TEXT,
+  meta_description TEXT,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE package_features (
+  id INTEGER PRIMARY KEY,
+  package_id INTEGER NOT NULL REFERENCES packages(id),
+  feature TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE blog_posts (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  excerpt TEXT,
+  body TEXT,
+  author TEXT,
+  category TEXT,
+  published_date TEXT,
+  meta_title TEXT,
+  meta_description TEXT,
+  meta_keywords TEXT,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE faqs (
+  id INTEGER PRIMARY KEY,
+  question TEXT NOT NULL,
+  answer TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE testimonials (
+  id INTEGER PRIMARY KEY,
+  author_name TEXT NOT NULL,
+  author_role TEXT,
+  company TEXT,
+  quote TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE team_members (
+  id INTEGER PRIMARY KEY,
+  name TEXT NOT NULL,
+  role TEXT,
+  bio TEXT,
+  photo TEXT,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE case_studies (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  title TEXT NOT NULL,
+  client TEXT,
+  summary TEXT,
+  meta_title TEXT,
+  meta_description TEXT,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE site_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  description TEXT
+);
+
+CREATE INDEX idx_packages_group ON packages(package_group);
+CREATE INDEX idx_package_features_package ON package_features(package_id);
+CREATE INDEX idx_pages_status ON pages(status);
+CREATE INDEX idx_blog_posts_status ON blog_posts(status);

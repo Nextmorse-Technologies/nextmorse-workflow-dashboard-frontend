@@ -22,6 +22,7 @@ import VendorServices from './components/VendorServices.jsx';
 import RentUtilities from './components/RentUtilities.jsx';
 import Salary from './components/Salary.jsx';
 import MenuPicker from './components/MenuPicker.jsx';
+import MaintenancePackages from './components/MaintenancePackages.jsx';
 
 const TABS = [
   { key: 'overview', label: 'Overview' },
@@ -36,9 +37,10 @@ const TABS = [
   { key: 'billing', label: 'Billing' },
   { key: 'rent-utilities', label: 'Rent and utilities' },
   { key: 'salary', label: 'Salary' },
+  { key: 'packages', label: 'Maintenance Packages' },
 ];
 
-function Header({ signedIn, onReload, onSignOut }) {
+function Header({ signedIn, onReload, onCms, onSignOut }) {
   const [navOpen, setNavOpen] = useState(false);
   const { t, locale, setLocale } = useLocale();
   return (
@@ -81,6 +83,15 @@ function Header({ signedIn, onReload, onSignOut }) {
                           onClick={(e) => { e.preventDefault(); onReload(); }}
                         >
                           {t('Reload')}
+                        </a>
+                      </li>
+                      <li className="nav-item">
+                        <a
+                          className="nav-link"
+                          href="#cms"
+                          onClick={(e) => { e.preventDefault(); onCms(); }}
+                        >
+                          {t('CMS')}
                         </a>
                       </li>
                       <li className="nav-item">
@@ -412,6 +423,7 @@ export default function App() {
     if (key === 'rent-utilities') return; /* the tab loads its own list */
     if (key === 'salary') return; /* the tab loads its own list */
     if (key === 'rules') return; /* the tab loads its own list */
+    if (key === 'packages') return; /* local data — no API load */
     if (!sections[key]) loadSection(key);
   }
 
@@ -439,6 +451,7 @@ export default function App() {
       <Header
         signedIn={signedIn}
         onReload={() => loadSection(activeTab)}
+        onCms={() => selectTab('packages')}
         onSignOut={signOut}
       />
       <section className="pt-4 pb-5">
@@ -571,6 +584,9 @@ export default function App() {
                         fy={effectiveFy}
                         refreshKey={ledgerRefresh}
                       />
+                    )}
+                    {activeTab === 'packages' && (
+                      <MaintenancePackages signedIn={signedIn} />
                     )}
                       </>
                     )}
