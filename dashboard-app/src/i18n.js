@@ -288,6 +288,12 @@ const STRINGS = {
   'Suppliers — paid totals': 'आपूर्तिकर्ताहरू — भुक्तानी जम्मा',
   'Payments': 'भुक्तानीहरू',
   'Total paid': 'कुल भुक्तानी',
+  'Income': 'आम्दानी',
+  'Expenses': 'खर्च',
+  'Income and expenses by day': 'दैनिक आम्दानी र खर्च',
+  'Daily income and expenses for the picked fiscal year.': 'चयन गरिएको आर्थिक वर्षको दैनिक आम्दानी र खर्च।',
+  'No income or expenses in {fy}.': '{fy} मा कुनै आम्दानी वा खर्च छैन।',
+  'No income or expenses in any year.': 'कुनै पनि वर्षमा आम्दानी वा खर्च छैन।',
   // Vendor services tab
   'One-time': 'एक पटक',
   '3-monthly': '३-मासिक',
