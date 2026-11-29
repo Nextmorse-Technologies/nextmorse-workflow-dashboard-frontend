@@ -5229,6 +5229,46 @@ border-right: 54px solid #022d62; }
     -webkit-transform: translateY(-70px);
             transform: translateY(-70px); } }
 
+/* WhatsApp chat button — customer service and support.
+   Floating button, bottom-left (back-to-top is bottom-right).
+   Opens WhatsApp to the Nextmorse number +977 984-3714666. */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  left: 30px;
+  z-index: 10;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #25d366;
+  color: #ffffff;
+  height: 56px;
+  padding: 0 18px 0 16px;
+  border-radius: 28px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+  transition: background 0.2s ease-in-out, transform 0.2s ease-in-out; }
+  .whatsapp-float:hover,
+  .whatsapp-float:focus {
+    background: #1eb856;
+    color: #ffffff;
+    text-decoration: none;
+    transform: translateY(-2px); }
+  .whatsapp-float i {
+    font-size: 28px;
+    line-height: 1; }
+  @media (max-width: 575px) {
+    .whatsapp-float span {
+      display: none; }
+    .whatsapp-float {
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      justify-content: center;
+      border-radius: 50%; } }
+
 .imageblock-section {
   position: relative;
   display: block;
