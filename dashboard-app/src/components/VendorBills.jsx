@@ -45,40 +45,44 @@ export function paidSupplierTotals(invoices, fy) {
   return rows;
 }
 
-/* Daily income and expenses for one fiscal year — one row per day
-   that has any money in or out, newest first. Cash basis: income
-   is a Paid sent invoice on its paid date, expenses are Paid
-   money-out invoices (the same isMoneyOut rule as the paid totals
-   — paid_rent / paid_utility / paid_salary / paid_supplier, plus
-   paid_babal / paid_receipt rows billed by Babal.Host) on their
-   paid date. Where a Paid invoice has no paid date on record the
-   issue date is used instead. Only fully Paid invoices count, so
+/* Income and expenses by category for one fiscal year — one row
+   per category, in a single table. Income is grouped by client
+   (a Paid sent invoice's client); expenses are grouped by
+   supplier (a Paid money-out invoice's supplier, with the RPM
+   utility rows folded into Real Property Management, the same
+   rule as the paid totals). Only fully Paid invoices count, so
    a partially paid sent invoice contributes nothing here — the
    Overview figures (from the API) are the place that handles
-   partial payments. Rows carry the BS date of the same day for
-   display; the AD date is the sort key. Returns { rows, income,
-   expenses, net } — the totals for the footer. */
-export function dailyIncomeExpenses(invoices, fy) {
-  const byDay = {};
+   partial payments. Income rows come first (biggest first),
+   then expense rows (biggest first). Returns { rows, income,
+   expenses, profit } — the totals for the footer. */
+export function incomeExpenseByCategory(invoices, fy) {
+  const incomeBy = {};
+  const expenseBy = {};
   (invoices || []).forEach((inv) => {
     if (inv.status !== 'Paid') return;
     if (fy && fy !== 'all' && inv.fiscal_year !== fy) return;
-    let side = null;
-    if (inv.kind === 'sent') side = 'income';
-    else if (isMoneyOut(inv)) side = 'expenses';
-    if (!side) return;
-    const dateAd = inv.paid_date_ad || inv.date_ad;
-    if (!dateAd) return;
-    const dateBs = inv.paid_date_bs || inv.date_bs || '';
-    if (!byDay[dateAd]) byDay[dateAd] = { date_ad: dateAd, date_bs: dateBs, income: 0, expenses: 0 };
-    byDay[dateAd][side] = Math.round((byDay[dateAd][side] + (Number(inv.amount_npr) || 0)) * 100) / 100;
+    const amount = Number(inv.amount_npr) || 0;
+    if (inv.kind === 'sent') {
+      const name = inv.client_name || 'Unknown';
+      incomeBy[name] = Math.round(((incomeBy[name] || 0) + amount) * 100) / 100;
+    } else if (isMoneyOut(inv)) {
+      let name = inv.client_name || 'Unknown';
+      if (inv.kind === 'paid_utility' && name === RPM_UTILITY_LABEL) name = RPM_NAME;
+      expenseBy[name] = Math.round(((expenseBy[name] || 0) + amount) * 100) / 100;
+    }
   });
-  const rows = Object.values(byDay)
-    .map((r) => ({ ...r, net: Math.round((r.income - r.expenses) * 100) / 100 }))
-    .sort((a, b) => String(b.date_ad).localeCompare(String(a.date_ad)));
+  const rows = [
+    ...Object.entries(incomeBy)
+      .map(([category, income]) => ({ category, income, expense: 0 }))
+      .sort((a, b) => b.income - a.income),
+    ...Object.entries(expenseBy)
+      .map(([category, expense]) => ({ category, income: 0, expense }))
+      .sort((a, b) => b.expense - a.expense),
+  ];
   const income = Math.round(rows.reduce((s, r) => s + r.income, 0) * 100) / 100;
-  const expenses = Math.round(rows.reduce((s, r) => s + r.expenses, 0) * 100) / 100;
-  return { rows, income, expenses, net: Math.round((income - expenses) * 100) / 100 };
+  const expenses = Math.round(rows.reduce((s, r) => s + r.expense, 0) * 100) / 100;
+  return { rows, income, expenses, profit: Math.round((income - expenses) * 100) / 100 };
 }
 
 /* The vendor bills that are paid (kind=received, status Paid),
@@ -189,10 +193,11 @@ export default function VendorBills({ api, refreshKey, fy, initialInvoices }) {
      fiscal-year filter. */
   const openSort = useTableSort('issued', 'desc');
   const totalsSort = useTableSort('total', 'desc');
-  /* The daily income and expenses table sorts newest first, like
-     the open bills; each column sorts only the days shown, after
-     the fiscal-year filter. */
-  const dailySort = useTableSort('date', 'desc');
+  /* The income and expenses table pages 10 rows at a time; the
+     page resets to the first page whenever the fiscal year
+     changes, so a page that no longer exists is never shown. */
+  const [reportPage, setReportPage] = useState(1);
+  useEffect(() => { setReportPage(1); }, [effectiveFy]);
 
   const inFy = (inv) => effectiveFy === 'all' || inv.fiscal_year === effectiveFy;
   const openBills = openSort.apply(
@@ -216,15 +221,11 @@ export default function VendorBills({ api, refreshKey, fy, initialInvoices }) {
     }
   });
   const paidGroups = groupPaidBills(invoices, effectiveFy);
-  const daily = dailyIncomeExpenses(invoices, effectiveFy);
-  const dailyRows = dailySort.apply(daily.rows, (r, key) => {
-    switch (key) {
-      case 'income': return r.income;
-      case 'expenses': return r.expenses;
-      case 'net': return r.net;
-      default: return r.date_ad || '';
-    }
-  });
+  const report = incomeExpenseByCategory(invoices, effectiveFy);
+  const REPORT_PAGE_SIZE = 10;
+  const reportPages = Math.max(1, Math.ceil(report.rows.length / REPORT_PAGE_SIZE));
+  const safeReportPage = Math.min(reportPage, reportPages);
+  const reportRows = report.rows.slice((safeReportPage - 1) * REPORT_PAGE_SIZE, safeReportPage * REPORT_PAGE_SIZE);
 
   return (
     <>
@@ -235,41 +236,61 @@ export default function VendorBills({ api, refreshKey, fy, initialInvoices }) {
       {loadError && <div className="alert alert-danger" role="alert">{loadError}</div>}
       {invoices && (
         <>
-          <h4 className="h6 mt-3">{t('Income and expenses by day')}</h4>
-          <p className="text-muted small">{t('Daily income and expenses for the picked fiscal year.')}</p>
-          {dailyRows.length === 0 ? (
+          <h4 className="h6 mt-3">{t('Income and expenses')}</h4>
+          {report.rows.length === 0 ? (
             <p className="text-muted">{effectiveFy === 'all' ? t('No income or expenses in any year.') : t('No income or expenses in {fy}.', { fy: digits(effectiveFy) })}</p>
           ) : (
-            <div className="table-responsive">
-              <table className="table table-striped table-sm bg-white">
-                <thead>
-                  <tr>
-                    <SortHeader label={t('Date')} sortKey="date" activeKey={dailySort.sortKey} dir={dailySort.sortDir} onSort={dailySort.onSort} />
-                    <SortHeader label={t('Income')} sortKey="income" activeKey={dailySort.sortKey} dir={dailySort.sortDir} onSort={dailySort.onSort} className="text-right" />
-                    <SortHeader label={t('Expenses')} sortKey="expenses" activeKey={dailySort.sortKey} dir={dailySort.sortDir} onSort={dailySort.onSort} className="text-right" />
-                    <SortHeader label={t('Net')} sortKey="net" activeKey={dailySort.sortKey} dir={dailySort.sortDir} onSort={dailySort.onSort} className="text-right" />
-                  </tr>
-                </thead>
-                <tbody>
-                  {dailyRows.map((r) => (
-                    <tr key={r.date_ad}>
-                      <td>{dateLabel(r.date_ad, r.date_bs)}</td>
-                      <td className="text-right">{money(r.income)}</td>
-                      <td className="text-right">{money(r.expenses)}</td>
-                      <td className="text-right">{money(r.net)}</td>
+            <>
+              <div className="table-responsive">
+                <table className="table table-striped table-sm bg-white">
+                  <thead>
+                    <tr>
+                      <th>{t('Category')}</th>
+                      <th className="text-right">{t('Income')}</th>
+                      <th className="text-right">{t('Expenses')}</th>
                     </tr>
-                  ))}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <th>{t('Total')}</th>
-                    <th className="text-right">{money(daily.income)}</th>
-                    <th className="text-right">{money(daily.expenses)}</th>
-                    <th className="text-right">{money(daily.net)}</th>
-                  </tr>
-                </tfoot>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {reportRows.map((r) => (
+                      <tr key={r.category}>
+                        <td>{r.category}</td>
+                        <td className="text-right">{r.income ? money(r.income) : '—'}</td>
+                        <td className="text-right">{r.expense ? money(r.expense) : '—'}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <th>{t('Total')}</th>
+                      <th className="text-right">{money(report.income)}</th>
+                      <th className="text-right">{money(report.expenses)}</th>
+                    </tr>
+                    <tr>
+                      <th>{t('Profit')}</th>
+                      <th className="text-right" colSpan={2}>{money(report.profit)}</th>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+              {reportPages > 1 && (
+                <nav aria-label={t('Page')}>
+                  <ul className="pagination pagination-sm">
+                    <li className={'page-item' + (safeReportPage <= 1 ? ' disabled' : '')}>
+                      <button type="button" className="page-link" disabled={safeReportPage <= 1} onClick={() => setReportPage(safeReportPage - 1)}>{t('Previous')}</button>
+                    </li>
+                    {Array.from({ length: reportPages }, (_, i) => i + 1).map((p) => (
+                      <li key={p} className={'page-item' + (p === safeReportPage ? ' active' : '')}>
+                        <button type="button" className="page-link" onClick={() => setReportPage(p)}>{digits(p)}</button>
+                      </li>
+                    ))}
+                    <li className={'page-item' + (safeReportPage >= reportPages ? ' disabled' : '')}>
+                      <button type="button" className="page-link" disabled={safeReportPage >= reportPages} onClick={() => setReportPage(safeReportPage + 1)}>{t('Next')}</button>
+                    </li>
+                  </ul>
+                  <p className="text-muted small">{t('Page {page} of {pages}', { page: digits(safeReportPage), pages: digits(reportPages) })}</p>
+                </nav>
+              )}
+            </>
           )}
           <h4 className="h6 mt-3">{t('Open vendor bills')}</h4>
           {openBills.length === 0 ? (
