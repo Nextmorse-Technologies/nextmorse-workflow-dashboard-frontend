@@ -1,0 +1,1338 @@
+{
+  "_generated": "Generated from data/website.sqlite by data/build-website-data.py — do not edit by hand.",
+  "maintenancePackages": [
+    {
+      "id": "basic-care",
+      "name": "Basic Care",
+      "description": "Small custom PHP websites needing essential security, monitoring, and minimal updates.",
+      "monthlyNpr": 10000.0,
+      "yearlyNpr": 100000.0,
+      "monthlyUsd": 75.0,
+      "yearlyUsd": 750.0,
+      "featured": false,
+      "features": [
+        "Monthly Backups",
+        "PHP & Security Monitoring",
+        "1.5 hrs/month included",
+        "Standard Support (48-hour response)",
+        "Uptime Monitoring"
+      ]
+    },
+    {
+      "id": "standard-care",
+      "name": "Standard Care",
+      "description": "Active custom PHP web applications requiring ongoing maintenance and feature tweaks.",
+      "monthlyNpr": 15000.0,
+      "yearlyNpr": 150000.0,
+      "monthlyUsd": 112.0,
+      "yearlyUsd": 1120.0,
+      "featured": true,
+      "features": [
+        "Weekly Backups (30-day retention)",
+        "PHP Compatibility & Security",
+        "4 hrs/month included",
+        "Priority Support (24-hour response)",
+        "Performance Monitoring",
+        "6 Content Updates/month"
+      ]
+    },
+    {
+      "id": "premium-care",
+      "name": "Premium Care",
+      "description": "Mission-critical PHP web apps requiring high availability, rapid response, and active improvements.",
+      "monthlyNpr": 20000.0,
+      "yearlyNpr": 200000.0,
+      "monthlyUsd": 150.0,
+      "yearlyUsd": 1500.0,
+      "featured": false,
+      "features": [
+        "Daily Backups",
+        "8 hrs/month included",
+        "Emergency Support (12-hour response)",
+        "Performance & Code Audits",
+        "24/7 Support Hotline",
+        "Monthly Reports & Analytics",
+        "Up to 3 Minor Feature Changes/month",
+        "Unlimited Content Updates"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "id": "digital-media-marketing-basic",
+      "name": "Basic",
+      "group": "Digital Media Marketing",
+      "description": null,
+      "monthlyPrice": 19.0,
+      "monthlyCurrency": "USD",
+      "yearlyPrice": 29.0,
+      "yearlyCurrency": "USD",
+      "monthlyUsd": null,
+      "yearlyUsd": null,
+      "featured": false,
+      "features": [
+        "5 Analytics Campaign",
+        "Branded Reports",
+        "500 Keywords",
+        "0 Social Account",
+        "Phone & Email Support"
+      ]
+    },
+    {
+      "id": "digital-media-marketing-standard",
+      "name": "Standard",
+      "group": "Digital Media Marketing",
+      "description": null,
+      "monthlyPrice": 39.0,
+      "monthlyCurrency": "USD",
+      "yearlyPrice": 49.0,
+      "yearlyCurrency": "USD",
+      "monthlyUsd": null,
+      "yearlyUsd": null,
+      "featured": true,
+      "features": [
+        "30 Analytics Campaign",
+        "Branded Reports",
+        "700 Keywords",
+        "100 Social Account",
+        "Phone & Email Support"
+      ]
+    },
+    {
+      "id": "digital-media-marketing-professional",
+      "name": "Professional",
+      "group": "Digital Media Marketing",
+      "description": null,
+      "monthlyPrice": 69.0,
+      "monthlyCurrency": "USD",
+      "yearlyPrice": 79.0,
+      "yearlyCurrency": "USD",
+      "monthlyUsd": null,
+      "yearlyUsd": null,
+      "featured": false,
+      "features": [
+        "50 Analytics Campaign",
+        "Branded Reports",
+        "900 Keywords",
+        "200 Social Account",
+        "Phone & Email Support"
+      ]
+    },
+    {
+      "id": "basic-care",
+      "name": "Basic Care",
+      "group": "Web App Maintenance",
+      "description": "Small custom PHP websites needing essential security, monitoring, and minimal updates.",
+      "monthlyPrice": 10000.0,
+      "monthlyCurrency": "NPR",
+      "yearlyPrice": 100000.0,
+      "yearlyCurrency": "NPR",
+      "monthlyUsd": 75.0,
+      "yearlyUsd": 750.0,
+      "featured": false,
+      "features": [
+        "Monthly Backups",
+        "PHP & Security Monitoring",
+        "1.5 hrs/month included",
+        "Standard Support (48-hour response)",
+        "Uptime Monitoring"
+      ]
+    },
+    {
+      "id": "standard-care",
+      "name": "Standard Care",
+      "group": "Web App Maintenance",
+      "description": "Active custom PHP web applications requiring ongoing maintenance and feature tweaks.",
+      "monthlyPrice": 15000.0,
+      "monthlyCurrency": "NPR",
+      "yearlyPrice": 150000.0,
+      "yearlyCurrency": "NPR",
+      "monthlyUsd": 112.0,
+      "yearlyUsd": 1120.0,
+      "featured": true,
+      "features": [
+        "Weekly Backups (30-day retention)",
+        "PHP Compatibility & Security",
+        "4 hrs/month included",
+        "Priority Support (24-hour response)",
+        "Performance Monitoring",
+        "6 Content Updates/month"
+      ]
+    },
+    {
+      "id": "premium-care",
+      "name": "Premium Care",
+      "group": "Web App Maintenance",
+      "description": "Mission-critical PHP web apps requiring high availability, rapid response, and active improvements.",
+      "monthlyPrice": 20000.0,
+      "monthlyCurrency": "NPR",
+      "yearlyPrice": 200000.0,
+      "yearlyCurrency": "NPR",
+      "monthlyUsd": 150.0,
+      "yearlyUsd": 1500.0,
+      "featured": false,
+      "features": [
+        "Daily Backups",
+        "8 hrs/month included",
+        "Emergency Support (12-hour response)",
+        "Performance & Code Audits",
+        "24/7 Support Hotline",
+        "Monthly Reports & Analytics",
+        "Up to 3 Minor Feature Changes/month",
+        "Unlimited Content Updates"
+      ]
+    },
+    {
+      "id": "web-development-basic",
+      "name": "Basic",
+      "group": "Web Development",
+      "description": null,
+      "monthlyPrice": 19.0,
+      "monthlyCurrency": "USD",
+      "yearlyPrice": 29.0,
+      "yearlyCurrency": "USD",
+      "monthlyUsd": null,
+      "yearlyUsd": null,
+      "featured": false,
+      "features": [
+        "5 Analytics Campaign",
+        "Branded Reports",
+        "500 Keywords",
+        "0 Social Account",
+        "Phone & Email Support"
+      ]
+    },
+    {
+      "id": "web-development-standard",
+      "name": "Standard",
+      "group": "Web Development",
+      "description": null,
+      "monthlyPrice": 39.0,
+      "monthlyCurrency": "USD",
+      "yearlyPrice": 49.0,
+      "yearlyCurrency": "USD",
+      "monthlyUsd": null,
+      "yearlyUsd": null,
+      "featured": true,
+      "features": [
+        "30 Analytics Campaign",
+        "Branded Reports",
+        "700 Keywords",
+        "100 Social Account",
+        "Phone & Email Support"
+      ]
+    },
+    {
+      "id": "web-development-professional",
+      "name": "Professional",
+      "group": "Web Development",
+      "description": null,
+      "monthlyPrice": 69.0,
+      "monthlyCurrency": "USD",
+      "yearlyPrice": 79.0,
+      "yearlyCurrency": "USD",
+      "monthlyUsd": null,
+      "yearlyUsd": null,
+      "featured": false,
+      "features": [
+        "50 Analytics Campaign",
+        "Branded Reports",
+        "900 Keywords",
+        "200 Social Account",
+        "Phone & Email Support"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": "web-development",
+      "name": "Web Development",
+      "shortDescription": "Custom websites and web applications built for your business.",
+      "description": "Custom websites and web applications built for your business.",
+      "icon": "flaticon-monitor"
+    },
+    {
+      "id": "ios-development",
+      "name": "iOS Development",
+      "shortDescription": "Native iPhone and iPad apps.",
+      "description": "Native iPhone and iPad apps.",
+      "icon": "flaticon-mobile-phone"
+    },
+    {
+      "id": "android-development",
+      "name": "Android Development",
+      "shortDescription": "Native Android apps.",
+      "description": "Native Android apps.",
+      "icon": "flaticon-android"
+    },
+    {
+      "id": "digital-marketing",
+      "name": "Digital Marketing",
+      "shortDescription": "Digital marketing to grow your business online.",
+      "description": "Digital marketing to grow your business online.",
+      "icon": "flaticon-analytics"
+    },
+    {
+      "id": "content-management",
+      "name": "Content Management",
+      "shortDescription": "Content management systems to run your website.",
+      "description": "Content management systems to run your website.",
+      "icon": "flaticon-classified"
+    },
+    {
+      "id": "hosting-services",
+      "name": "Hosting Services",
+      "shortDescription": "Web hosting for your website and applications.",
+      "description": "Web hosting for your website and applications.",
+      "icon": "flaticon-server"
+    },
+    {
+      "id": "branding-services",
+      "name": "Branding Services",
+      "shortDescription": "Branding and identity design for your business.",
+      "description": "Branding and identity design for your business.",
+      "icon": "flaticon-idea-1"
+    },
+    {
+      "id": "seo-services",
+      "name": "SEO Services",
+      "shortDescription": "Search engine optimisation to help customers find you.",
+      "description": "Search engine optimisation to help customers find you.",
+      "icon": "flaticon-seo-and-web"
+    },
+    {
+      "id": "graphics-design",
+      "name": "Graphics Design",
+      "shortDescription": "Graphic design for your brand and marketing.",
+      "description": "Graphic design for your brand and marketing.",
+      "icon": "flaticon-laptop"
+    }
+  ],
+  "siteSettings": {
+    "address": "Shanti Niketan Marg, Gairidhara, Kathmandu",
+    "address_canada": "71 Braswell Bay, Winnipeg, Manitoba R3X 2B6, Canada",
+    "city": "Kathmandu",
+    "country": "Nepal",
+    "email": "nextmorse@gmail.com",
+    "email_contact": "letstalk@Nextmorse.com",
+    "founded_year": "2010",
+    "phone_canada": "+1 431 688-7717",
+    "phone_primary": "+977 984-3714666",
+    "phone_secondary": "+977 01-4534010",
+    "principles": "Invest, Invent, Innovate, Integrate",
+    "site_name": "Nextmorse Technologies Pvt. Ltd.",
+    "tagline": "We've got IT covered"
+  },
+  "pages": [
+    {
+      "id": "home",
+      "url": "/index.html",
+      "title": "Nextmorse Technologies — We've got IT covered",
+      "metaTitle": "Nextmorse Technologies — We've got IT covered",
+      "metaDescription": "Nextmorse Technologies Pvt. Ltd. — IT services, web development, hosting and digital marketing in Kathmandu, Nepal. We've got IT covered.",
+      "h1": "We've got IT covered.",
+      "status": "published"
+    },
+    {
+      "id": "about-us",
+      "url": "/about-us.html",
+      "title": "About Nextmorse Technologies — IT Company in Kathmandu, Nepal",
+      "metaTitle": "About Nextmorse Technologies — IT Company in Kathmandu, Nepal",
+      "metaDescription": "About Nextmorse Technologies Pvt. Ltd., established 2010 in Kathmandu, Nepal — offering world-class information technology services.",
+      "h1": "About Nextmorse",
+      "status": "published"
+    },
+    {
+      "id": "services",
+      "url": "/service.html",
+      "title": "IT Services — Web, Mobile, Hosting & Digital Marketing | Nextmorse",
+      "metaTitle": "IT Services — Web, Mobile, Hosting & Digital Marketing | Nextmorse",
+      "metaDescription": "Nextmorse IT services: web development, iOS and Android development, digital marketing, hosting services and content management.",
+      "h1": "Services We Provide",
+      "status": "published"
+    },
+    {
+      "id": "service-detail",
+      "url": "/service-detail.html",
+      "title": "Service Details | Nextmorse Technologies",
+      "metaTitle": "Service Details | Nextmorse Technologies",
+      "metaDescription": "Details of the IT services Nextmorse Technologies provides — web, mobile, hosting and digital marketing.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "pricing",
+      "url": "/pricing.html",
+      "title": "Pricing — Web Development, Digital Marketing & Maintenance Packages | Nextmorse",
+      "metaTitle": "Pricing — Web Development, Digital Marketing & Maintenance Packages | Nextmorse",
+      "metaDescription": "Nextmorse pricing: digital media marketing packages, web development packages, and web app maintenance packages (Basic, Standard and Premium Care).",
+      "h1": "Our Packages",
+      "status": "published"
+    },
+    {
+      "id": "blog",
+      "url": "/blog.html",
+      "title": "Blog — IT Insights & Digital Tips | Nextmorse",
+      "metaTitle": "Blog — IT Insights & Digital Tips | Nextmorse",
+      "metaDescription": "The Nextmorse blog — IT insights, digital marketing tips and technology articles.",
+      "h1": "Blog",
+      "status": "published"
+    },
+    {
+      "id": "blog-detail",
+      "url": "/blog-detail.html",
+      "title": "Blog | Nextmorse Technologies",
+      "metaTitle": "Blog | Nextmorse Technologies",
+      "metaDescription": "A blog article from Nextmorse Technologies.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "case-studies",
+      "url": "/case-study.html",
+      "title": "Case Studies | Nextmorse Technologies",
+      "metaTitle": "Case Studies | Nextmorse Technologies",
+      "metaDescription": "Nextmorse case studies — client stories and project work.",
+      "h1": "Case Studies",
+      "status": "published"
+    },
+    {
+      "id": "case-study",
+      "url": "/case-study-single.html",
+      "title": "Case Study | Nextmorse Technologies",
+      "metaTitle": "Case Study | Nextmorse Technologies",
+      "metaDescription": "A Nextmorse case study — a client story.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "case-study-02",
+      "url": "/case-study-single-02.html",
+      "title": "Case Study | Nextmorse Technologies",
+      "metaTitle": "Case Study | Nextmorse Technologies",
+      "metaDescription": "A Nextmorse case study — a client story.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "testimonials",
+      "url": "/testimonials.html",
+      "title": "Testimonials — What Clients Say | Nextmorse",
+      "metaTitle": "Testimonials — What Clients Say | Nextmorse",
+      "metaDescription": "What Nextmorse clients say about our IT services.",
+      "h1": "Our Testimonials",
+      "status": "published"
+    },
+    {
+      "id": "our-team",
+      "url": "/our-team.html",
+      "title": "Our Team | Nextmorse Technologies",
+      "metaTitle": "Our Team | Nextmorse Technologies",
+      "metaDescription": "Meet the Nextmorse team — the people who deliver our IT services.",
+      "h1": "Meet Our Team",
+      "status": "published"
+    },
+    {
+      "id": "careers",
+      "url": "/careers.html",
+      "title": "Careers at Nextmorse Technologies — Jobs in Kathmandu",
+      "metaTitle": "Careers at Nextmorse Technologies — Jobs in Kathmandu",
+      "metaDescription": "Careers at Nextmorse Technologies — current opportunities in Kathmandu, Nepal.",
+      "h1": "Careers",
+      "status": "published"
+    },
+    {
+      "id": "faq",
+      "url": "/faq.html",
+      "title": "Frequently Asked Questions | Nextmorse Technologies",
+      "metaTitle": "Frequently Asked Questions | Nextmorse Technologies",
+      "metaDescription": "Frequently asked questions about Nextmorse Technologies and our IT services.",
+      "h1": "Frequently Asked Questions",
+      "status": "published"
+    },
+    {
+      "id": "contact",
+      "url": "/contact.html",
+      "title": "Contact Nextmorse Technologies — Kathmandu, Nepal",
+      "metaTitle": "Contact Nextmorse Technologies — Kathmandu, Nepal",
+      "metaDescription": "Contact Nextmorse Technologies Pvt. Ltd. in Kamalpokhari, Kathmandu — phone +977 984-3714666, email nextmorse@gmail.com.",
+      "h1": "Contact us",
+      "status": "published"
+    },
+    {
+      "id": "mission-vision",
+      "url": "/mission-vision.html",
+      "title": "Mission & Vision | Nextmorse Technologies",
+      "metaTitle": "Mission & Vision | Nextmorse Technologies",
+      "metaDescription": "The mission and vision of Nextmorse Technologies.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "our-values",
+      "url": "/our-value.html",
+      "title": "Our Values | Nextmorse Technologies",
+      "metaTitle": "Our Values | Nextmorse Technologies",
+      "metaDescription": "The values that guide Nextmorse Technologies.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "coming-soon",
+      "url": "/coming-soon.html",
+      "title": "Coming Soon | Nextmorse Technologies",
+      "metaTitle": "Coming Soon | Nextmorse Technologies",
+      "metaDescription": "Something new is coming soon from Nextmorse Technologies.",
+      "h1": null,
+      "status": "published"
+    },
+    {
+      "id": "elements",
+      "url": "/elements.html",
+      "title": "Elements | Nextmorse Technologies",
+      "metaTitle": "Elements | Nextmorse Technologies",
+      "metaDescription": "UI elements used on the Nextmorse website.",
+      "h1": null,
+      "status": "filler"
+    }
+  ],
+  "testimonials": [
+    {
+      "id": "dhruba-lamsal",
+      "authorName": "Dhruba Lamsal",
+      "authorRole": null,
+      "company": "Himal Mandap Journeys Pvt. Ltd.",
+      "quote": "Nextmorse has provided great help managing a very out of date website. Everything we ask them to do is done quickly and efficiently.",
+      "photoPath": "images/avatar/dhruba.png"
+    },
+    {
+      "id": "pawan-gyawali",
+      "authorName": "Pawan Gyawali",
+      "authorRole": null,
+      "company": "nepalautotrader.com",
+      "quote": "Always available to help, incredibly proficient, hits deadlines without fail, hard working and trustworthy. In my experience, no project is too much trouble, and with Nextmorse you really get a rare entity – someone that can simplify what can be a very complex industry at times.",
+      "photoPath": "images/avatar/pawan.png"
+    }
+  ],
+  "media": [
+    {
+      "id": "images-about-03",
+      "path": "images/about/03.jpg",
+      "filename": "03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 99193,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-about-05",
+      "path": "images/about/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 35606,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-about-06",
+      "path": "images/about/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 138150,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-about-07",
+      "path": "images/about/07.jpg",
+      "filename": "07.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 138087,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-about-08",
+      "path": "images/about/08.jpg",
+      "filename": "08.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 49639,
+      "altText": null,
+      "usedOn": "careers.html"
+    },
+    {
+      "id": "images-about-09",
+      "path": "images/about/09.jpg",
+      "filename": "09.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 31184,
+      "altText": null,
+      "usedOn": "careers.html"
+    },
+    {
+      "id": "images-about-process",
+      "path": "images/about/process.png",
+      "filename": "process.png",
+      "mimeType": "image/png",
+      "sizeBytes": 619481,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-about-vison1",
+      "path": "images/about/vison1.png",
+      "filename": "vison1.png",
+      "mimeType": "image/png",
+      "sizeBytes": 1114027,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-avatar-01",
+      "path": "images/avatar/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 6117,
+      "altText": null,
+      "usedOn": "about-us.html, blog-detail.html, our-team.html, testimonials.html"
+    },
+    {
+      "id": "images-avatar-02",
+      "path": "images/avatar/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 7804,
+      "altText": null,
+      "usedOn": "about-us.html, our-team.html"
+    },
+    {
+      "id": "images-avatar-06",
+      "path": "images/avatar/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 13778,
+      "altText": null,
+      "usedOn": "blog-detail.html"
+    },
+    {
+      "id": "images-avatar-dhruba",
+      "path": "images/avatar/dhruba.png",
+      "filename": "dhruba.png",
+      "mimeType": "image/png",
+      "sizeBytes": 44803,
+      "altText": null,
+      "usedOn": "testimonials (websiteData.json)"
+    },
+    {
+      "id": "images-avatar-pawan",
+      "path": "images/avatar/pawan.png",
+      "filename": "pawan.png",
+      "mimeType": "image/png",
+      "sizeBytes": 52376,
+      "altText": null,
+      "usedOn": "testimonials (websiteData.json)"
+    },
+    {
+      "id": "images-bg-01",
+      "path": "images/bg/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 261880,
+      "altText": null,
+      "usedOn": "case-study-single.html, testimonials.html"
+    },
+    {
+      "id": "images-bg-02",
+      "path": "images/bg/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 78513,
+      "altText": null,
+      "usedOn": "case-study-single.html, testimonials.html"
+    },
+    {
+      "id": "images-bg-04",
+      "path": "images/bg/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 167738,
+      "altText": null,
+      "usedOn": "case-study-single-02.html"
+    },
+    {
+      "id": "images-bg-05",
+      "path": "images/bg/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 112322,
+      "altText": null,
+      "usedOn": "case-study-single-02.html"
+    },
+    {
+      "id": "images-bg-06",
+      "path": "images/bg/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 225451,
+      "altText": null,
+      "usedOn": "case-study-single-02.html"
+    },
+    {
+      "id": "images-bg-07",
+      "path": "images/bg/07.png",
+      "filename": "07.png",
+      "mimeType": "image/png",
+      "sizeBytes": 272434,
+      "altText": null,
+      "usedOn": "mission-vision.html"
+    },
+    {
+      "id": "images-bg-08",
+      "path": "images/bg/08.jpg",
+      "filename": "08.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 179128,
+      "altText": null,
+      "usedOn": "coming-soon.html"
+    },
+    {
+      "id": "images-bg-09",
+      "path": "images/bg/09.jpg",
+      "filename": "09.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 382197,
+      "altText": null,
+      "usedOn": "coming-soon.html"
+    },
+    {
+      "id": "images-bg-map-bg",
+      "path": "images/bg/map-bg.png",
+      "filename": "map-bg.png",
+      "mimeType": "image/png",
+      "sizeBytes": 66618,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-blog-01",
+      "path": "images/blog/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 102750,
+      "altText": null,
+      "usedOn": "blog-detail.html, blog.html"
+    },
+    {
+      "id": "images-blog-02",
+      "path": "images/blog/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 130281,
+      "altText": null,
+      "usedOn": "blog-detail.html, blog.html"
+    },
+    {
+      "id": "images-blog-03",
+      "path": "images/blog/03.jpg",
+      "filename": "03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 78315,
+      "altText": null,
+      "usedOn": "blog.html"
+    },
+    {
+      "id": "images-blog-04",
+      "path": "images/blog/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 240833,
+      "altText": null,
+      "usedOn": "blog.html"
+    },
+    {
+      "id": "images-blog-05",
+      "path": "images/blog/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 78560,
+      "altText": null,
+      "usedOn": "blog.html"
+    },
+    {
+      "id": "images-blog-06",
+      "path": "images/blog/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 114633,
+      "altText": null,
+      "usedOn": "blog.html"
+    },
+    {
+      "id": "images-client-logo-light-01",
+      "path": "images/client-logo/light/01.svg",
+      "filename": "01.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 4205,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-02",
+      "path": "images/client-logo/light/02.svg",
+      "filename": "02.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 10678,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-03",
+      "path": "images/client-logo/light/03.svg",
+      "filename": "03.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 5096,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-04",
+      "path": "images/client-logo/light/04.svg",
+      "filename": "04.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 5914,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-05",
+      "path": "images/client-logo/light/05.svg",
+      "filename": "05.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 8324,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-06",
+      "path": "images/client-logo/light/06.svg",
+      "filename": "06.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 4850,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-07",
+      "path": "images/client-logo/light/07.svg",
+      "filename": "07.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 13597,
+      "altText": null,
+      "usedOn": "testimonials.html"
+    },
+    {
+      "id": "images-client-logo-light-1",
+      "path": "images/client-logo/light/1.png",
+      "filename": "1.png",
+      "mimeType": "image/png",
+      "sizeBytes": 20007,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-2",
+      "path": "images/client-logo/light/2.png",
+      "filename": "2.png",
+      "mimeType": "image/png",
+      "sizeBytes": 18359,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-3",
+      "path": "images/client-logo/light/3.png",
+      "filename": "3.png",
+      "mimeType": "image/png",
+      "sizeBytes": 25820,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-4",
+      "path": "images/client-logo/light/4.png",
+      "filename": "4.png",
+      "mimeType": "image/png",
+      "sizeBytes": 36053,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-5",
+      "path": "images/client-logo/light/5.png",
+      "filename": "5.png",
+      "mimeType": "image/png",
+      "sizeBytes": 50210,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-6",
+      "path": "images/client-logo/light/6.png",
+      "filename": "6.png",
+      "mimeType": "image/png",
+      "sizeBytes": 31309,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-7",
+      "path": "images/client-logo/light/7.png",
+      "filename": "7.png",
+      "mimeType": "image/png",
+      "sizeBytes": 32622,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-client-logo-light-8",
+      "path": "images/client-logo/light/8.png",
+      "filename": "8.png",
+      "mimeType": "image/png",
+      "sizeBytes": 20486,
+      "altText": null,
+      "usedOn": "index.html"
+    },
+    {
+      "id": "images-favicon",
+      "path": "images/favicon.ico",
+      "filename": "favicon.ico",
+      "mimeType": "image/x-icon",
+      "sizeBytes": 15406,
+      "altText": null,
+      "usedOn": "about-us.html, blog-detail.html, blog.html, careers.html, case-study-single-02.html, case-study-single.html, case-study.html, coming-soon.html, contact.html, elements.html, faq.html, login.html, mission-vision.html, our-team.html, our-value.html, pricing.html, service-detail.html, service.html, testimonials.html"
+    },
+    {
+      "id": "images-feature-info-01",
+      "path": "images/feature-info/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 68722,
+      "altText": null,
+      "usedOn": "careers.html, service-detail.html, service.html, testimonials.html"
+    },
+    {
+      "id": "images-feature-info-02",
+      "path": "images/feature-info/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 225005,
+      "altText": null,
+      "usedOn": "careers.html, service.html"
+    },
+    {
+      "id": "images-feature-info-03",
+      "path": "images/feature-info/03.jpg",
+      "filename": "03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 288676,
+      "altText": null,
+      "usedOn": "careers.html, service.html"
+    },
+    {
+      "id": "images-feature-info-04",
+      "path": "images/feature-info/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 102099,
+      "altText": null,
+      "usedOn": "careers.html, service.html"
+    },
+    {
+      "id": "images-feature-info-05",
+      "path": "images/feature-info/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 93670,
+      "altText": null,
+      "usedOn": "service.html"
+    },
+    {
+      "id": "images-feature-info-06",
+      "path": "images/feature-info/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 180623,
+      "altText": null,
+      "usedOn": "service.html"
+    },
+    {
+      "id": "images-gallery-01",
+      "path": "images/gallery/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 85143,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-02",
+      "path": "images/gallery/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 83898,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-03",
+      "path": "images/gallery/03.jpg",
+      "filename": "03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 99567,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-04",
+      "path": "images/gallery/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 87619,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-05",
+      "path": "images/gallery/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 50875,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-06",
+      "path": "images/gallery/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 58830,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-07",
+      "path": "images/gallery/07.jpg",
+      "filename": "07.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 174034,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-gallery-08",
+      "path": "images/gallery/08.jpg",
+      "filename": "08.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 75162,
+      "altText": null,
+      "usedOn": "about-us.html, careers.html"
+    },
+    {
+      "id": "images-header-inner-01",
+      "path": "images/header-inner/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 126425,
+      "altText": null,
+      "usedOn": "about-us.html"
+    },
+    {
+      "id": "images-header-inner-02",
+      "path": "images/header-inner/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 253043,
+      "altText": null,
+      "usedOn": "blog.html"
+    },
+    {
+      "id": "images-header-inner-03",
+      "path": "images/header-inner/03.jpg",
+      "filename": "03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 152002,
+      "altText": null,
+      "usedOn": "pricing.html"
+    },
+    {
+      "id": "images-header-inner-04",
+      "path": "images/header-inner/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 187008,
+      "altText": null,
+      "usedOn": "blog-detail.html"
+    },
+    {
+      "id": "images-header-inner-05",
+      "path": "images/header-inner/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 312459,
+      "altText": null,
+      "usedOn": "careers.html, faq.html"
+    },
+    {
+      "id": "images-header-inner-06",
+      "path": "images/header-inner/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 163193,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-header-inner-07",
+      "path": "images/header-inner/07.jpg",
+      "filename": "07.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 177562,
+      "altText": null,
+      "usedOn": "case-study-single.html"
+    },
+    {
+      "id": "images-header-inner-08",
+      "path": "images/header-inner/08.jpg",
+      "filename": "08.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 145831,
+      "altText": null,
+      "usedOn": "case-study-single-02.html"
+    },
+    {
+      "id": "images-header-inner-14",
+      "path": "images/header-inner/14.jpg",
+      "filename": "14.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 122658,
+      "altText": null,
+      "usedOn": "mission-vision.html"
+    },
+    {
+      "id": "images-header-inner-15",
+      "path": "images/header-inner/15.jpg",
+      "filename": "15.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 111968,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-header-inner-16",
+      "path": "images/header-inner/16.jpg",
+      "filename": "16.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 123177,
+      "altText": null,
+      "usedOn": "our-value.html"
+    },
+    {
+      "id": "images-header-inner-17",
+      "path": "images/header-inner/17.jpg",
+      "filename": "17.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 242399,
+      "altText": null,
+      "usedOn": "service-detail.html"
+    },
+    {
+      "id": "images-header-inner-18",
+      "path": "images/header-inner/18.jpg",
+      "filename": "18.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 289873,
+      "altText": null,
+      "usedOn": "service.html"
+    },
+    {
+      "id": "images-logo-light",
+      "path": "images/logo-light.svg",
+      "filename": "logo-light.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 4917,
+      "altText": null,
+      "usedOn": "coming-soon.html, index.html"
+    },
+    {
+      "id": "images-logo",
+      "path": "images/logo.svg",
+      "filename": "logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizeBytes": 7344,
+      "altText": null,
+      "usedOn": "about-us.html, blog-detail.html, blog.html, careers.html, case-study-single-02.html, case-study-single.html, case-study.html, contact.html, elements.html, faq.html, index.html, login.html, mission-vision.html, our-team.html, our-value.html, pricing.html, service-detail.html, service.html, testimonials.html"
+    },
+    {
+      "id": "images-project-02",
+      "path": "images/project/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 33037,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-project-04",
+      "path": "images/project/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 246354,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-project-05",
+      "path": "images/project/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 170913,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-project-06",
+      "path": "images/project/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 73222,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-project-09",
+      "path": "images/project/09.jpg",
+      "filename": "09.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 99650,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-project-10",
+      "path": "images/project/10.jpg",
+      "filename": "10.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 269827,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-project-11",
+      "path": "images/project/11.jpg",
+      "filename": "11.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 66370,
+      "altText": null,
+      "usedOn": "case-study.html"
+    },
+    {
+      "id": "images-team-01",
+      "path": "images/team/01.jpg",
+      "filename": "01.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 20513,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-02",
+      "path": "images/team/02.jpg",
+      "filename": "02.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 23718,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-03",
+      "path": "images/team/03.jpg",
+      "filename": "03.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 23856,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-04",
+      "path": "images/team/04.jpg",
+      "filename": "04.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 17323,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-05",
+      "path": "images/team/05.jpg",
+      "filename": "05.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 34883,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-06",
+      "path": "images/team/06.jpg",
+      "filename": "06.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 20825,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-07",
+      "path": "images/team/07.jpg",
+      "filename": "07.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 33047,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-08",
+      "path": "images/team/08.jpg",
+      "filename": "08.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 37849,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-09",
+      "path": "images/team/09.jpg",
+      "filename": "09.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 42146,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-10",
+      "path": "images/team/10.jpg",
+      "filename": "10.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 29621,
+      "altText": null,
+      "usedOn": "our-team.html"
+    },
+    {
+      "id": "images-team-11",
+      "path": "images/team/11.jpg",
+      "filename": "11.jpg",
+      "mimeType": "image/jpeg",
+      "sizeBytes": 33623,
+      "altText": null,
+      "usedOn": "our-team.html"
+    }
+  ]
+}

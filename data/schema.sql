@@ -94,6 +94,7 @@ CREATE TABLE testimonials (
   author_role TEXT,
   company TEXT,
   quote TEXT NOT NULL,
+  photo_path TEXT,
   sort_order INTEGER NOT NULL DEFAULT 0,
   status TEXT NOT NULL DEFAULT 'published'
 );
@@ -129,3 +130,27 @@ CREATE INDEX idx_packages_group ON packages(package_group);
 CREATE INDEX idx_package_features_package ON package_features(package_id);
 CREATE INDEX idx_pages_status ON pages(status);
 CREATE INDEX idx_blog_posts_status ON blog_posts(status);
+
+/* Media — the website's images and other media, stored as BLOBs in
+ * this database (the website's own database), NOT as separate files.
+ * The database is the single source of truth for media: the image
+ * files the static site serves are generated from these BLOBs by
+ * the build (data/build-website-data.py extracts them), so the
+ * files on disk always match the database. */
+CREATE TABLE media (
+  id INTEGER PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  path TEXT NOT NULL UNIQUE,
+  filename TEXT NOT NULL,
+  mime_type TEXT NOT NULL,
+  data BLOB NOT NULL,
+  size_bytes INTEGER NOT NULL,
+  alt_text TEXT,
+  width INTEGER,
+  height INTEGER,
+  used_on TEXT,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE INDEX idx_media_path ON media(path);
+CREATE INDEX idx_media_status ON media(status);

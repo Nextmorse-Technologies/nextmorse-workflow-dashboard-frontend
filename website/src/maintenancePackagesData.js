@@ -1,77 +1,32 @@
 /* Web App Maintenance Packages — the data behind the packages
- * component (dashboard CMS + the nextmorse.com pricing page).
+ * component (the nextmorse.com homepage + pricing page).
  *
- * Source: the "Custom PHP Website Maintenance Packages" PDF
- * (Nextmorse Technologies Pvt. Ltd.) — the same content already on
- * pricing.html. The three packages below are the standard ones;
- * packages added through the CMS (+Add, signed in) are kept
- * separately in localStorage and merged in by the component.
+ * Source: website.sqlite (data/website.sqlite) — the packages and
+ * their features come from the SQLite file, via the generated
+ * website/src/websiteData.json (see data/build-website-data.py).
+ * The three packages below are the standard ones; packages added
+ * through the CMS (+Add, signed in) are kept separately in
+ * localStorage and merged in by the component.
+ *
+ * NOTE: the comparison table, cover list, benefit list and terms
+ * below are NOT in website.sqlite yet (no table for them) — they
+ * still come from this file, from the PDF. If they are added to
+ * the SQLite file later, they can move into websiteData.json too.
  *
  * Package content (names, descriptions, feature lines) is the
  * product record, so it stays in English like the PDF; the
  * component's chrome (headings, buttons, form labels) follows
  * the EN/नेपाली toggle through i18n. */
 
-export const BUILTIN_PACKAGES = [
-  {
-    id: 'basic-care',
-    name: 'Basic Care',
-    description:
-      'Small custom PHP websites needing essential security, monitoring, and minimal updates.',
-    monthlyNpr: 10000,
-    yearlyNpr: 100000,
-    monthlyUsd: 75,
-    yearlyUsd: 750,
-    featured: false,
-    features: [
-      'Monthly Backups',
-      'PHP & Security Monitoring',
-      '1.5 hrs/month included',
-      'Standard Support (48-hour response)',
-      'Uptime Monitoring',
-    ],
-  },
-  {
-    id: 'standard-care',
-    name: 'Standard Care',
-    description:
-      'Active custom PHP web applications requiring ongoing maintenance and feature tweaks.',
-    monthlyNpr: 15000,
-    yearlyNpr: 150000,
-    monthlyUsd: 112,
-    yearlyUsd: 1120,
-    featured: true,
-    features: [
-      'Weekly Backups (30-day retention)',
-      'PHP Compatibility & Security',
-      '4 hrs/month included',
-      'Priority Support (24-hour response)',
-      'Performance Monitoring',
-      '6 Content Updates/month',
-    ],
-  },
-  {
-    id: 'premium-care',
-    name: 'Premium Care',
-    description:
-      'Mission-critical PHP web apps requiring high availability, rapid response, and active improvements.',
-    monthlyNpr: 20000,
-    yearlyNpr: 200000,
-    monthlyUsd: 150,
-    yearlyUsd: 1500,
-    featured: false,
-    features: [
-      'Daily Backups',
-      '8 hrs/month included',
-      'Emergency Support (12-hour response)',
-      'Performance & Code Audits',
-      '24/7 Support Hotline',
-      'Monthly Reports & Analytics',
-      'Up to 3 Minor Feature Changes/month',
-      'Unlimited Content Updates',
-    ],
-  },
-];
+/* The three standard packages — sourced from website.sqlite
+ * (data/website.sqlite, packages + package_features tables) via
+ * the generated website/src/websiteData.json. Regenerate it
+ * with `python3 data/build-website-data.py` whenever the SQLite
+ * file changes. The content is identical to what was hardcoded
+ * here before (verified: same names, prices, features). */
+import websiteData from './websiteData.json';
+
+export const BUILTIN_PACKAGES = websiteData.maintenancePackages;
 
 /* The comparison table — the three standard packages only. A
  * package added through the CMS appears as a card; it has no
