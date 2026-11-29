@@ -51,7 +51,7 @@
                   
               </li>
               <li class="nav-item">
-                <a href="pricing.html" class="nav-link" >Pricing</a>
+                <a href="#packages" class="nav-link" >Pricing</a>
                 
               </li>
               <li class="dropdown nav-item">
@@ -256,69 +256,7 @@
         </div>
         <div class="row mb-3 ">
           <div class="col-sm-12">
-            <div class="category category-grid-style-01 justify-content-center">
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-monitor"></i>
-                </div>
-                <a href="#" class="category-title">Web Development</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-mobile-phone"></i>
-                </div>
-                <a href="#" class="category-title">iOS Development</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-android"></i>
-                </div>
-                <a href="#" class="category-title">Android Development</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-analytics"></i>
-                </div>
-                <a href="#" class="category-title">Digital Marketing  </a>
-              </div>
-         
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-classified"></i>
-                </div>
-                <a href="#" class="category-title">Content Management</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-server"></i>
-                </div>
-                <a href="#" class="category-title">Hosting Services</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-idea-1"></i>
-                </div>
-                <a href="#" class="category-title">Branding Services</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  <i class="flaticon-seo-and-web"></i>
-                </div>
-                <a href="#" class="category-title">SEO Services</a>
-              </div>
-              <div class="category-item">
-                <div class="category-icon">
-                  
-                  <i class="flaticon-laptop"></i>
-                </div>
-                <a href="#" class="category-title">Graphics Design</a>
-              </div>
-              
-              
-              
-              <div class="clearfix"></div>
-      
-            </div>
+            <div id="services-grid"></div>
           </div>
         </div>
       </div>
@@ -395,43 +333,24 @@
     <!--=================================
     History -->
 
+    <!--=================================
+    Web App Maintenance Packages (React) -->
+    <!-- The packages are rendered by the MaintenancePackages React
+         component (dashboard-app/src/components/MaintenancePackages.jsx),
+         built to website/dist/maintenance-packages.js. Same cards, comparison
+         and terms as the PDF. Signed in, a +Add button appears to
+         add another package. -->
+    <section class="space-ptb" id="packages">
+      <div id="maintenance-packages"></div>
+    </section>
 <!--=================================
     Testimonial -->
     <section class="space-ptb">
       <div class="container">
         <div class="row justify-content-center">
           <div class="col-sm-12 text-center">
-            <div class="owl-carousel testimonial" data-nav-arrow="true" data-nav-dots="false" data-items="1" data-lg-items="1" data-md-items="1" data-sm-items="1" data-space="0" data-autoheight="true">
-              <div class="item">
-                <div class="testimonial-item">
-                  <div class="testimonial-avatar shadow">
-                    <img class="img-fluid rounded-circle" src="images/avatar/dhruba.png" alt="">
-                  </div>
-                  <div class="testimonial-content">
-                    <p>Nextmorse has provided great help managing a very out of date website. Everything we ask them to do is done quickly and efficiently.</p>
-                  </div>
-                  <div class="testimonial-author">
-                    <div class="testimonial-name">
-                      <h6 class="mb-1">Dhruba Lamsal   </h6>
-                      <span>Himal Mandap Journeys Pvt. Ltd.</span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="item">
-                <div class="testimonial-item">
-                  <div class="testimonial-avatar shadow">
-                    <img class="img-fluid rounded-circle" src="images/avatar/pawan.png" alt="">
-                  </div>
-                  <div class="testimonial-content">
-                    <p>Always available to help, incredibly proficient, hits deadlines without fail, hard working and trustworthy. In my experience, no project is too much trouble, and with Nextmorse you really get a rare entity – someone that can simplify what can be a very complex industry at times.</p>
-                  </div>
-                  <div class="testimonial-author">
-                    <div class="testimonial-name">
-                      <h6 class="mb-1">Pawan Gyawali</h6>
-                      <span>nepalautotrader.com</span>
-                    </div>
-                  </div>
+            <div id="testimonials" class="owl-carousel testimonial" data-nav-arrow="true" data-nav-dots="false" data-items="1" data-lg-items="1" data-md-items="1" data-sm-items="1" data-space="0" data-autoheight="true">
+            </div>
                 </div>
               </div>
             </div>
@@ -499,13 +418,7 @@
                   <div class="col-lg-5 text-center px-xl-5">
                     <div class="bg-white border-radius p-4 d-flex h-100">
                       <div class="w-100 align-self-center">
-                        <a href="index.html"><img class="img-fluid mb-4 mb-lg-5" src="images/logo.svg" alt="logo" style="max-width:70%"></a>
-                        <p class="mb-4">Shanti Niketan Marg,<br>Gairidhara, Kathmandu</p>
-                        <h4 class="mb-4 font-weight-bold"><a href="#">+(977) 984-3714666</a></h4>
-                        <a class="text-dark" href="#">letstalk@Nextmorse.com</a>
-                        <a href="https://maps.app.goo.gl/2zFU4Pwz4Lhd57189" target="_blank" class="p-3 bg-light mt-4 mt-lg-5 d-block border-radius">
-                          <span class="text-dark"><i class="fas fa-map pr-1 text-dark"></i>Get directions on the map</span>
-                        </a>
+                        <div id="contact-info"></div>
                       </div>
                     </div>
                   </div>
@@ -565,5 +478,6 @@
     <script src="js/shuffle/shuffle.min.js"></script>
     <!-- Template Scripts (Do not remove)-->
     <script src="js/custom.js"></script>
+    <script src="website/dist/maintenance-packages.js"></script>
   </body>
 </html>

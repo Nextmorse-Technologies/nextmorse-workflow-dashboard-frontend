@@ -9,7 +9,7 @@ public-facing content inventoried from the frontend repo
     still carry the generic template <title> on the site; the SEO
     titles/descriptions here are written from each page's actual
     content, which is the SEO improvement this file exists for.
-  - services: the 6 services from service.html.
+  - services: the 9 services from the homepage grid (service.html).
   - packages: the 3 Web App Maintenance packages (NPR, from the PDF)
     + the 6 template pricing plans (USD) from pricing.html, with
     their features.
@@ -17,23 +17,113 @@ public-facing content inventoried from the frontend repo
     (template titles, no real excerpts/bodies on the site yet).
   - faqs: the 5 questions + answers from faq.html, status 'filler'
     (the answers are generic template text).
-  - testimonials / team_members / case_studies: tables exist but are
-    left EMPTY — the site has no real content for them yet, only
-    template filler (testimonial quotes that say "Hi-soft", team
-    roles with no names, no case-study titles). Putting the filler
-    in as Nextmorse content would be wrong.
-  - site_settings: company info (name, tagline, phone, email,
-    address, founded year, 4IN principles).
+  - testimonials: the 2 real client testimonials from the homepage
+    (Dhruba Lamsal, Pawan Gyawali) — real Nextmorse client quotes,
+    not template filler. Their avatars are in the media table.
+  - team_members / case_studies: tables exist but are left EMPTY —
+    the site has no real content for them yet, only template filler
+    (team roles with no names, no case-study titles). Putting the
+    filler in as Nextmorse content would be wrong.
+  - site_settings: company info (name, tagline, phones, emails,
+    address (current HQ: Shanti Niketan Marg, Gairidhara) +
+    Canada office address/phone (Winnipeg), founded year,
+    4IN principles).
+  - media: every image the live pages reference, stored as BLOBs
+    (the website's media lives in this database, not as separate
+    files — the image files are generated from these BLOBs).
 
 Usage: python3 build.py   (writes website.sqlite next to this script)
 """
 import json
 import os
+import re
 import sqlite3
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(HERE, 'website.sqlite')
 SCHEMA_PATH = os.path.join(HERE, 'schema.sql')
+# The frontend repo (the live website files) — media is inventoried
+# from here, so the BLOBs always match what the site actually uses.
+SITE_ROOT = os.path.join(os.path.dirname(HERE), 'nextmorse-frontend-site')
+
+MIME_TYPES = {
+    '.svg': 'image/svg+xml', '.png': 'image/png',
+    '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+    '.gif': 'image/gif', '.webp': 'image/webp',
+    '.ico': 'image/x-icon', '.avif': 'image/avif',
+}
+IMAGE_EXTS = tuple(MIME_TYPES)
+
+
+def slug_for_media(path):
+    """'images/client-logo/light/1.png' -> 'client-logo-light-1'."""
+    base = os.path.splitext(path)[0]
+    slug = re.sub(r'[^a-z0-9]+', '-', base.lower()).strip('-')
+    return slug or 'media'
+
+
+def load_media(conn):
+    """Store the website's media as BLOBs in the media table.
+
+    Scans the live HTML pages for image references (img src, link
+    href, CSS url()) and stores every referenced file that exists
+    on disk as a BLOB. External URLs (http/https) and data: URIs
+    are skipped — they are not files on the site. The database is
+    the single source of truth for media; the image files the
+    static site serves are generated from these BLOBs by the build
+    (data/build-website-data.py extracts them).
+    Returns (stored, skipped_external, missing)."""
+    import glob as globmod
+    import re as re2
+    refs = {}  # path -> set of pages that use it
+    for page in sorted(globmod.glob(os.path.join(SITE_ROOT, '*.html'))):
+        name = os.path.basename(page)
+        try:
+            text = open(page, encoding='utf-8', errors='ignore').read()
+        except OSError:
+            continue
+        found = set()
+        found.update(re2.findall(
+            r'(?:src|href)="([^"]+\.(?:png|jpg|jpeg|svg|webp|gif|ico|avif))"', text))
+        found.update(re2.findall(
+            r'url\((?:["\']?)([^)"\']+\.(?:png|jpg|jpeg|svg|webp|gif|ico|avif))', text))
+        for ref in found:
+            if ref.startswith(('http://', 'https://', '//', 'data:')):
+                continue
+            ref = ref.split('?')[0].split('#')[0]
+            if not ref or ref.startswith('#'):
+                continue
+            # A leading '/' is a site-root path, not a filesystem root.
+            ref = ref.lstrip('/')
+            refs.setdefault(ref, set()).add(name)
+    # Also include images referenced by the DATABASE itself (not just
+    # the static HTML) — e.g. the testimonial avatars, which the React
+    # Testimonials component renders from testimonials.photo_path.
+    # Otherwise a BLOB the site still needs drops out of the media
+    # table the moment its <img> tag leaves the static HTML.
+    for (photo,) in conn.execute(
+            "SELECT photo_path FROM testimonials WHERE photo_path IS NOT NULL"):
+        refs.setdefault(photo, set()).add('testimonials (websiteData.json)')
+    stored = 0
+    skipped = 0
+    missing = []
+    for path in sorted(refs):
+        disk = os.path.join(SITE_ROOT, path)
+        if not os.path.isfile(disk):
+            missing.append(path)
+            continue
+        with open(disk, 'rb') as f:
+            data = f.read()
+        ext = os.path.splitext(path)[1].lower()
+        mime = MIME_TYPES.get(ext, 'application/octet-stream')
+        conn.execute(
+            'INSERT INTO media (slug, path, filename, mime_type, data, size_bytes, used_on, status) '
+            'VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+            (slug_for_media(path), path, os.path.basename(path), mime,
+             sqlite3.Binary(data), len(data),
+             ', '.join(sorted(refs[path])), 'published'))
+        stored += 1
+    return stored, skipped, missing
 
 PAGES = [
     # slug, url, title, meta_title, meta_description, meta_keywords, h1, status
@@ -158,45 +248,84 @@ SERVICES = [
     ('web-development', 'Web Development',
      'Custom websites and web applications built for your business.',
      'Custom websites and web applications built for your business.',
-     None, 1,
+     'flaticon-monitor', 1,
      'Web Development Services | Nextmorse Technologies',
      'Custom web development from Nextmorse Technologies — websites and web applications built for your business.',
      'Nextmorse, web development, websites, web applications'),
     ('ios-development', 'iOS Development',
      'Native iPhone and iPad apps.',
      'Native iPhone and iPad apps.',
-     None, 2,
+     'flaticon-mobile-phone', 2,
      'iOS Development Services | Nextmorse Technologies',
      'Native iOS app development from Nextmorse Technologies — iPhone and iPad apps.',
      'Nextmorse, iOS development, iPhone apps, iPad apps'),
     ('android-development', 'Android Development',
      'Native Android apps.',
      'Native Android apps.',
-     None, 3,
+     'flaticon-android', 3,
      'Android Development Services | Nextmorse Technologies',
      'Native Android app development from Nextmorse Technologies.',
      'Nextmorse, Android development, Android apps'),
     ('digital-marketing', 'Digital Marketing',
      'Digital marketing to grow your business online.',
      'Digital marketing to grow your business online.',
-     None, 4,
+     'flaticon-analytics', 4,
      'Digital Marketing Services | Nextmorse Technologies',
      'Digital marketing from Nextmorse Technologies to grow your business online.',
      'Nextmorse, digital marketing, online marketing'),
     ('hosting-services', 'Hosting Services',
      'Web hosting for your website and applications.',
      'Web hosting for your website and applications.',
-     None, 5,
+     'flaticon-server', 6,
      'Web Hosting Services | Nextmorse Technologies',
      'Web hosting from Nextmorse Technologies for your website and applications.',
      'Nextmorse, web hosting, hosting services'),
     ('content-management', 'Content Management',
      'Content management systems to run your website.',
      'Content management systems to run your website.',
-     None, 6,
+     'flaticon-classified', 5,
      'Content Management Services | Nextmorse Technologies',
      'Content management systems from Nextmorse Technologies to run your website.',
      'Nextmorse, content management, CMS'),
+    ('branding-services', 'Branding Services',
+     'Branding and identity design for your business.',
+     'Branding and identity design for your business.',
+     'flaticon-idea-1', 7,
+     'Branding Services | Nextmorse Technologies',
+     'Branding and identity design from Nextmorse Technologies for your business.',
+     'Nextmorse, branding, brand identity, logo design'),
+    ('seo-services', 'SEO Services',
+     'Search engine optimisation to help customers find you.',
+     'Search engine optimisation to help customers find you.',
+     'flaticon-seo-and-web', 8,
+     'SEO Services | Nextmorse Technologies',
+     'Search engine optimisation from Nextmorse Technologies to help customers find you.',
+     'Nextmorse, SEO, search engine optimisation'),
+    ('graphics-design', 'Graphics Design',
+     'Graphic design for your brand and marketing.',
+     'Graphic design for your brand and marketing.',
+     'flaticon-laptop', 9,
+     'Graphics Design Services | Nextmorse Technologies',
+     'Graphic design from Nextmorse Technologies for your brand and marketing.',
+     'Nextmorse, graphic design, design services'),
+]
+
+# Testimonials — the 2 real client testimonials from the homepage.
+# These are real Nextmorse client quotes (not template filler), so
+# they belong in the database. photo_path points at the avatar image
+# in the media table (stored as a BLOB there).
+TESTIMONIALS = [
+    # author_name, author_role, company, quote, photo_path, sort_order
+    ('Dhruba Lamsal', None, 'Himal Mandap Journeys Pvt. Ltd.',
+     'Nextmorse has provided great help managing a very out of date website. '
+     'Everything we ask them to do is done quickly and efficiently.',
+     'images/avatar/dhruba.png', 1),
+    ('Pawan Gyawali', None, 'nepalautotrader.com',
+     'Always available to help, incredibly proficient, hits deadlines without fail, '
+     'hard working and trustworthy. In my experience, no project is too much trouble, '
+     'and with Nextmorse you really get a rare entity \u2013 someone that can simplify '
+     'what can be a very complex industry at times.',
+     'images/avatar/pawan.png', 2),
 ]
 
 # Maintenance packages — the same data as
@@ -282,7 +411,10 @@ SITE_SETTINGS = [
     ('phone_primary', '+977 984-3714666', 'Main phone number'),
     ('phone_secondary', '+977 01-4534010', 'Office phone number'),
     ('email', 'nextmorse@gmail.com', 'Contact email'),
-    ('address', '185 Kamal Marg, Kamalpokhari, Kathmandu', 'Office address'),
+    ('address', 'Shanti Niketan Marg, Gairidhara, Kathmandu', 'Office address (current headquarters — the 185 Kamal Marg, Kamalpokhari address was the old office)'),
+    ('address_canada', '71 Braswell Bay, Winnipeg, Manitoba R3X 2B6, Canada', 'Canada office address (Winnipeg branch)'),
+    ('phone_canada', '+1 431 688-7717', 'Canada office phone (Winnipeg branch)'),
+    ('email_contact', 'letstalk@Nextmorse.com', 'Public contact email shown on the website contact block'),
     ('city', 'Kathmandu', 'City'),
     ('country', 'Nepal', 'Country'),
     ('principles', 'Invest, Invent, Innovate, Integrate', 'The 4IN principles'),
@@ -355,15 +487,26 @@ def main():
             (q, a, i + 1, 'filler'))
 
     conn.executemany(
+        'INSERT INTO testimonials (author_name, author_role, company, quote, photo_path, sort_order, status) '
+        'VALUES (?, ?, ?, ?, ?, ?, ?)',
+        [(name, role, company, quote, photo, order, 'published')
+         for (name, role, company, quote, photo, order) in TESTIMONIALS])
+
+    conn.executemany(
         'INSERT INTO site_settings (key, value, description) VALUES (?, ?, ?)',
         SITE_SETTINGS)
+
+    stored, skipped, missing = load_media(conn)
+    print(f'media stored as BLOBs: {stored} files')
+    if missing:
+        print(f'media referenced but not on disk (skipped): {missing}')
 
     conn.commit()
     # Verify.
     counts = {}
     for table in ('pages', 'services', 'packages', 'package_features',
                   'blog_posts', 'faqs', 'testimonials', 'team_members',
-                  'case_studies', 'site_settings'):
+                  'case_studies', 'site_settings', 'media'):
         counts[table] = conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
     fk = conn.execute('PRAGMA foreign_key_check').fetchall()
     integrity = conn.execute('PRAGMA integrity_check').fetchone()[0]

@@ -1,0 +1,21 @@
+{
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "description": "Nextmorse public website React \u2014 the homepage packages widget. Separate from the dashboard frontend (dashboard-app/): this app builds only the public site's React, from website.sqlite via websiteData.json. No dashboard, no login, no API key at runtime.",
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^6.0.11"
+  },
+  "name": "nextmorse-website",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "prebuild": "python3 ../data/build-website-data.py"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
