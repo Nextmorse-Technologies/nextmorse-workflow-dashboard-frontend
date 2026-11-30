@@ -37,10 +37,20 @@ need() {
 
 need node
 need npm
-need python3
+
+# python3 is not on PATH on a stock Windows Python install (only
+# `python` / `py` are); accept either, and use the one found.
+if command -v python3 >/dev/null 2>&1; then
+  PY=python3
+elif command -v python >/dev/null 2>&1; then
+  PY=python
+else
+  echo "error: python3 (or python) is not installed. Install it, then run ./dev.sh again." >&2
+  exit 1
+fi
 
 port_free() {
-  python3 -c "import socket,sys; s=socket.socket(); s.settimeout(1); sys.exit(0 if s.connect_ex(('127.0.0.1', $1)) else 1)" 2>/dev/null
+  $PY -c "import socket,sys; s=socket.socket(); s.settimeout(1); sys.exit(0 if s.connect_ex(('127.0.0.1', $1)) else 1)" 2>/dev/null
 }
 
 if ! port_free 8080; then
@@ -76,6 +86,6 @@ echo "Stop with Ctrl-C."
 echo
 
 trap 'kill $(jobs -p) 2>/dev/null' EXIT
-python3 -m http.server 8080 &
+$PY -m http.server 8080 &
 (cd dashboard-app && npm run dev) &
 wait
