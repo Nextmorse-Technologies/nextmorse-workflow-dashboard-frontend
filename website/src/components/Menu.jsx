@@ -20,6 +20,10 @@
  * Everything stays on the homepage (one-pager): every item just
  * scrolls the page up and down. Home points at #top (the top of
  * the page, id="top" on <body>) instead of reloading index.html.
+ * Each item is linked DIRECTLY to the component/section it names:
+ * clicking it scrolls the page straight to that section (see
+ * scrollToSection below), dynamically, from the menu data — the
+ * menu never navigates away to another page.
  *
  * This mounts ON the <ul class="nav navbar-nav" id="main-menu">
  * in index.html, so its <li> items are direct children of the
@@ -91,6 +95,36 @@ function MenuItemForm({ initial, onSave, onCancel }) {
       </form>
     </div>
   );
+}
+
+/* Scroll directly to the section a menu item points at.
+ * The menu is for scrolling the same homepage, so each item
+ * links DIRECTLY to the component/section it names — the click
+ * scrolls the page to that section itself, dynamically, rather
+ * than relying on the browser's native anchor jump (which does
+ * not scroll on some phones). The target is the element whose
+ * id matches the item's href fragment (the component's mount
+ * or the section itself); the scroll stops just below the
+ * sticky header so the section title stays visible, and the
+ * URL hash is updated (without a jump) so the section stays
+ * shareable. Home (#top) scrolls to the very top. */
+function scrollToSection(href) {
+  if (!href || !href.startsWith('#')) return;
+  const target = href === '#top'
+    ? document.body
+    : document.querySelector(href);
+  if (!target) return;
+  const header = document.querySelector('.header');
+  const offset = (header ? header.offsetHeight : 0) + 10;
+  const top = href === '#top'
+    ? 0
+    : target.getBoundingClientRect().top + window.scrollY - offset;
+  window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+  try {
+    window.history.replaceState(null, '', href);
+  } catch {
+    /* Old browsers / sandboxed frames: the scroll still happened. */
+  }
 }
 
 export default function Menu({ signedIn }) {
@@ -171,7 +205,17 @@ export default function Menu({ signedIn }) {
               + (isEditing ? ' dropdown' : '')
             }
           >
-            <a className="nav-link" href={item.href}>
+            <a
+              className="nav-link"
+              href={item.href}
+              onClick={(e) => {
+                /* Link directly to the section: scroll to it
+                   ourselves instead of the browser's anchor
+                   jump, so it scrolls on every device. */
+                e.preventDefault();
+                scrollToSection(item.href);
+              }}
+            >
               {item.label}
             </a>
             {signedIn && (
