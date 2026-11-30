@@ -5812,19 +5812,23 @@ border-right: 54px solid #022d62; }
     opacity: 1;
     pointer-events: auto; }
   /* Floating menu button: a round button that floats like the
-     WhatsApp button (bottom-left), opening the slide-in menu.
-     It sits directly above the WhatsApp button (30px + 56px +
-     14px gap = 100px from the bottom) so the two never overlap.
-     Navy, matching the site. It is a direct child of <body>,
-     so the sticky header's transform cannot trap it. When the
-     menu is open it shows a × (tap again to close); otherwise
-     it shows the bars icon. z-index 1060 keeps it tappable
-     above the panel (1050) and the overlay (1040). */
+     WhatsApp button, opening the slide-in menu. It sits on the
+     RIGHT, above the WhatsApp button (stacked vertically on the
+     right, menu on top, WhatsApp below it — not the left, and
+     not side by side). The stack, bottom to top: back-to-top
+     (bottom 30px, 50px tall, top edge 80px), WhatsApp (bottom
+     100px, 56px tall, top edge 156px), menu button (bottom
+     170px, 56px tall) — 20px and 14px gaps, so none overlap.
+     It is a direct child of <body>, so the sticky header's
+     transform cannot trap it. When the menu is open it shows
+     a × (tap again to close); otherwise it shows the bars
+     icon. z-index 1060 keeps it tappable above the panel
+     (1050) and the overlay (1040). */
   .mobile-menu-float {
     display: inline-flex;
     position: fixed;
-    left: 30px;
-    bottom: 100px;
+    right: 30px;
+    bottom: 170px;
     z-index: 1060;
     width: 56px;
     height: 56px;
@@ -5849,6 +5853,19 @@ border-right: 54px solid #022d62; }
     display: none; }
   body.mobile-menu-open .mobile-menu-float-close-icon {
     display: inline; }
+  /* The WhatsApp button moves to the RIGHT on mobile/tablet,
+     below the floating menu button — the two stack vertically
+     on the right (menu on top, WhatsApp below it), not the
+     left and not side by side. It sits above the back-to-top
+     button (bottom 30px, 50px tall, top edge 80px) and below
+     the menu button (bottom 170px): bottom 100px, 56px tall,
+     top edge 156px. On desktop (xl and up) the WhatsApp button
+     stays bottom-left as before — there is no menu button there
+     to stack with. */
+  .whatsapp-float {
+    left: auto;
+    right: 30px;
+    bottom: 100px; }
   /* The +Add form in the panel: full width, no dropdown positioning. */
   .header .navbar-collapse .menu-add-panel {
     position: static;

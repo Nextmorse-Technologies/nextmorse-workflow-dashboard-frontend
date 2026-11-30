@@ -406,16 +406,28 @@ FAQS = [
 
 MENU_ITEMS = [
     # label, href, sort_order
-    # The top navigation: Home, Package, Product, Contact.
-    # Everything stays on the homepage (one-pager) — every item
-    # just scrolls the page up and down, so Home points at #top
-    # (the top of the page) instead of reloading index.html.
-    # Product points at the Services section (#service) — that is
-    # where the products/services Nextmorse offers are shown.
+    # The top navigation: one item per homepage section, in page
+    # order — Home, Clients, About, Services, Values, Packages,
+    # Testimonials, Contact. Everything stays on the homepage
+    # (one-pager) — every item just scrolls the page up and down,
+    # so Home points at #top (the top of the page) instead of
+    # reloading index.html. Clients is the "Our Clients" logos
+    # strip (id="clients", added to index.html). Testimonials
+    # points at the carousel (#testimonials) — the section itself
+    # has no id, but the carousel inside it does. "Package" is now
+    # "Packages" and "Product" is now "Services", matching the
+    # section names. (Note: the id in websiteData.json is derived
+    # from the label, so renaming an item changes its id — any
+    # per-browser edit override stored under the old label will
+    # not carry over; none are known.)
     ('Home', '#top', 1),
-    ('Package', '#packages', 2),
-    ('Product', '#service', 3),
-    ('Contact', '#contact', 4),
+    ('Clients', '#clients', 2),
+    ('About', '#about-us', 3),
+    ('Services', '#service', 4),
+    ('Values', '#value', 5),
+    ('Packages', '#packages', 6),
+    ('Testimonials', '#testimonials', 7),
+    ('Contact', '#contact', 8),
 ]
 
 SITE_SETTINGS = [

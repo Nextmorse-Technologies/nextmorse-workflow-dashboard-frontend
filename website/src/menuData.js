@@ -1,5 +1,7 @@
 /* Website menu — the data behind the top navigation (the
- * nextmorse.com homepage nav: Home, Package, Product, Contact).
+ * nextmorse.com homepage nav: one item per homepage section —
+ * Home, Clients, About, Services, Values, Packages, Testimonials,
+ * Contact — in page order, each scrolling to its section).
  *
  * Source: website.sqlite (data/website.sqlite) — the menu items
  * come from the SQLite file, via the generated
