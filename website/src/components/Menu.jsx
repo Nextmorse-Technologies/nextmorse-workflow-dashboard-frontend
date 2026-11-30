@@ -29,7 +29,7 @@
  * in index.html, so its <li> items are direct children of the
  * navbar list (the Bootstrap navbar shell — logo, toggler,
  * collapse — stays static HTML). */
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   BUILTIN_MENU,
   loadAddedMenuItems,
@@ -133,6 +133,12 @@ export default function Menu({ signedIn }) {
   const [edited, setEdited] = useState(() => loadEditedMenuItems());
   const [showAdd, setShowAdd] = useState(false);
   const [editing, setEditing] = useState(null);
+  /* Which menu item is highlighted. Home starts active because
+   * the page loads at the top; Home used to carry `active`
+   * permanently (hardcoded at render) so it stayed highlighted
+   * whatever section was showing. It now only holds it while the
+   * page is actually at the top. */
+  const [activeHref, setActiveHref] = useState('#top');
 
   /* Built-in items with their overrides applied, then the added
    * items after them. */
@@ -143,6 +149,55 @@ export default function Menu({ signedIn }) {
     });
     return builtin.concat(added);
   }, [added, edited]);
+
+  /* The active item follows the section in view: clicking an
+   * item sets it at once, and scrolling moves it to the section
+   * whose top has passed just below the sticky header (the last
+   * item wins at the very bottom of the page). There is no
+   * scrollspy on the page and the only click-to-set-active
+   * handler in custom.js targets .header-inner-nav, which is
+   * not on the homepage — so the menu owns its own active state.
+   * jsdom has no layout (scrollHeight 0), so the scroll math is
+   * skipped there and the click handler still sets the item. */
+  useEffect(() => {
+    function currentSection() {
+      const doc = document.documentElement;
+      if (!doc || doc.scrollHeight <= window.innerHeight) return null;
+      const fragments = items.filter(
+        (i) => i.href && i.href.startsWith('#'),
+      );
+      if (!fragments.length) return null;
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 5) {
+        return fragments[fragments.length - 1].href;
+      }
+      const header = document.querySelector('.header');
+      const offset = (header ? header.offsetHeight : 80) + 40;
+      let current = fragments[0].href;
+      for (const item of fragments) {
+        let el = null;
+        try {
+          el = item.href === '#top'
+            ? document.body
+            : document.querySelector(item.href);
+        } catch {
+          el = null;
+        }
+        if (!el) continue;
+        const top = el.getBoundingClientRect().top + window.scrollY;
+        if (top <= window.scrollY + offset) current = item.href;
+      }
+      return current;
+    }
+    function onScroll() {
+      const next = currentSection();
+      if (next) setActiveHref(next);
+    }
+    /* Deep link (e.g. opening #packages directly): mark its item
+     * active on load instead of leaving Home highlighted. */
+    if (window.location.hash) onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [items]);
 
   function handleAdd({ label, href }) {
     const next = added.concat([
@@ -201,7 +256,7 @@ export default function Menu({ signedIn }) {
             key={item.id}
             className={
               'nav-item'
-              + (item.href === '#top' ? ' active' : '')
+              + (item.href === activeHref ? ' active' : '')
               + (isEditing ? ' dropdown' : '')
             }
           >
@@ -214,6 +269,7 @@ export default function Menu({ signedIn }) {
                    jump, so it scrolls on every device. */
                 e.preventDefault();
                 scrollToSection(item.href);
+                setActiveHref(item.href);
               }}
             >
               {item.label}
