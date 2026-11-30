@@ -99,6 +99,20 @@ CREATE TABLE testimonials (
   status TEXT NOT NULL DEFAULT 'published'
 );
 
+/* Menu — the website's top navigation items. The menu follows the
+ * same pattern as the maintenance packages: the built-in items live
+ * here in the database (and are rendered from it), and extra items
+ * can be added on the site itself when logged in (kept in the
+ * browser's localStorage, like added packages) — no separate admin
+ * panel for the menu. */
+CREATE TABLE menu_items (
+  id INTEGER PRIMARY KEY,
+  label TEXT NOT NULL,
+  href TEXT NOT NULL,
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
 CREATE TABLE team_members (
   id INTEGER PRIMARY KEY,
   name TEXT NOT NULL,

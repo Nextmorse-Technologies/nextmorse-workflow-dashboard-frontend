@@ -137,6 +137,21 @@ testimonials = [{
     " FROM testimonials WHERE status = 'published' ORDER BY sort_order"
 )]
 
+# --- Menu items ---
+# The top navigation: Home, Package, Product, Contact. The menu follows
+# the same pattern as the maintenance packages — the built-in items live
+# in website.sqlite (menu_items table) and are rendered from it; extra
+# items can be added on the site itself when logged in (kept in the
+# browser's localStorage, like added packages) — no separate admin panel.
+menu_items = [{
+    'id': mi['label'].lower().replace(' ', '-'),
+    'label': mi['label'],
+    'href': mi['href'],
+} for mi in rows(
+    "SELECT label, href"
+    " FROM menu_items WHERE status = 'published' ORDER BY sort_order"
+)]
+
 # --- Media (metadata only — the binary stays in the database) ---
 # The website's images live as BLOBs in website.sqlite (the media
 # table). The JSON carries only metadata (path, type, size, where it
@@ -175,6 +190,7 @@ data = {
     'siteSettings': site_settings,
     'pages': pages,
     'testimonials': testimonials,
+    'menuItems': menu_items,
     'media': media,
 }
 
@@ -187,4 +203,5 @@ print(f"  services: {len(services)}")
 print(f"  siteSettings: {len(site_settings)} keys")
 print(f"  pages: {len(pages)}")
 print(f"  testimonials: {len(testimonials)}")
+print(f"  menuItems: {len(menu_items)}")
 print(f"  media: {len(media)} files (metadata in JSON, {extracted} BLOBs extracted to their paths)")

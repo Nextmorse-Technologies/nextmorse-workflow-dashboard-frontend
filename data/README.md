@@ -9,7 +9,7 @@ website (and search engines) can read it.
 ## Files
 
 - `website.sqlite` — the database (~10.2 MB, mostly the media BLOBs).
-- `schema.sql` — the schema (10 tables + indexes).
+- `schema.sql` — the schema (12 tables + indexes).
 - `build.py` — rebuilds `website.sqlite` from `schema.sql` + the
   inventoried site content. Run: `python3 build.py`.
 - `build-website-data.py` — reads `website.sqlite` and generates
@@ -104,6 +104,7 @@ path from `websiteData.media`.
 | `blog_posts` | 6 | The 6 post titles from blog.html. Status `filler` — template titles, no real excerpts/bodies on the site yet. |
 | `faqs` | 5 | The 5 questions + answers from faq.html. Status `filler` — the answers are generic template text. |
 | `testimonials` | 2 | The 2 real client testimonials from the homepage (Dhruba Lamsal, Himal Mandap Journeys; Pawan Gyawali, nepalautotrader.com), with their avatar photo paths. Rendered by the React homepage from this table. |
+| `menu_items` | 4 | The top navigation: Home (index.html), Package (#packages), Product (#service — the Services section, where the products/services are shown), Contact (#contact). Rendered by the React homepage from this table. The menu follows the same pattern as the packages: built-in items live here; extra items can be added on the site when logged in (+Add in the nav, kept in the browser's localStorage) — no separate admin panel. |
 | `team_members` | 0 | Empty — the site lists roles but no real names yet. |
 | `case_studies` | 0 | Empty — no real case studies on the site yet. |
 | `site_settings` | 13 | Company info: name, tagline, founded 2010, phones, emails, address — current HQ (Shanti Niketan Marg, Gairidhara, Kathmandu) + Canada office address/phone (71 Braswell Bay, Winnipeg, Manitoba R3X 2B6, +1 431 688-7717), city, country, 4IN principles. The homepage contact block renders both offices from this table. The old Kamal Marg, Kamalpokhari address is NOT in the database (it was the old office). |

@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import { flushSync } from 'react-dom';
 import { LocaleProvider } from './i18n.js';
+import Menu from './components/Menu.jsx';
 import MaintenancePackages from './components/MaintenancePackages.jsx';
 import Services from './components/Services.jsx';
 import Testimonials from './components/Testimonials.jsx';
@@ -17,6 +18,14 @@ import ContactInfo from './components/ContactInfo.jsx';
  * the generated src/websiteData.json — the React homepage reads its
  * data from website.sqlite, not from the dashboard's data.
  *
+ * - Menu mounts ON the navbar list itself
+ *   (<ul class="nav navbar-nav" id="main-menu"> on the homepage),
+ *   so the <li> items are direct children of the navbar list.
+ *   The menu follows the same pattern as the packages: the
+ *   built-in items (Home, Package, Product, Contact) come from
+ *   website.sqlite (menu_items table), and extra items can be
+ *   added on the site when logged in (+Add in the nav, kept in
+ *   localStorage) — no separate admin panel for the menu.
  * - MaintenancePackages mounts into <div id="maintenance-packages">
  *   (homepage Packages section + pricing.html).
  * - Services mounts into <div id="services-grid"> (homepage Services
@@ -41,14 +50,30 @@ import ContactInfo from './components/ContactInfo.jsx';
  * website's own saved choice (localStorage, 'nextmorse_site_locale'),
  * English by default — the site never requires the dashboard. */
 
+/* Signed in is the same session the dashboard uses (the token
+ * login.html stores in sessionStorage), so a visitor who signed
+ * into the dashboard sees the +Add buttons on the site too;
+ * everyone else sees the content only. */
+let signedIn = false;
+try {
+  signedIn = !!window.sessionStorage.getItem('nextmorse_dash_token');
+} catch {
+  signedIn = false;
+}
+
+const menuMount = document.getElementById('main-menu');
+if (menuMount) {
+  createRoot(menuMount).render(
+    <React.StrictMode>
+      <LocaleProvider>
+        <Menu signedIn={signedIn} />
+      </LocaleProvider>
+    </React.StrictMode>,
+  );
+}
+
 const packagesMount = document.getElementById('maintenance-packages');
 if (packagesMount) {
-  let signedIn = false;
-  try {
-    signedIn = !!window.sessionStorage.getItem('nextmorse_dash_token');
-  } catch {
-    signedIn = false;
-  }
   createRoot(packagesMount).render(
     <React.StrictMode>
       <LocaleProvider>
@@ -87,4 +112,35 @@ if (contactMount) {
       <ContactInfo />
     </React.StrictMode>,
   );
+}
+
+/* iPhone-style mobile menu (slide-in panel).
+ * On mobile the menu is a panel that slides in from the right,
+ * like an iPhone app menu — NOT Bootstrap's collapse (which drops
+ * the links down below the navbar). The hamburger opens it, the
+ * × button and the dimmed overlay close it, and tapping a menu
+ * link closes it too (the page is a one-pager, so the link just
+ * scrolls to its section). This is plain DOM wiring, not React:
+ * the toggler, close button and overlay are static HTML in
+ * index.html. On desktop the toggler is hidden by Bootstrap
+ * (navbar-expand-lg), so none of this runs there. */
+function setMobileMenu(open) {
+  document.body.classList.toggle('mobile-menu-open', open);
+}
+const menuToggle = document.getElementById('mobile-menu-toggle');
+if (menuToggle) {
+  menuToggle.addEventListener('click', () => setMobileMenu(true));
+}
+const menuClose = document.getElementById('mobile-menu-close');
+if (menuClose) {
+  menuClose.addEventListener('click', () => setMobileMenu(false));
+}
+const menuOverlay = document.getElementById('mobile-menu-overlay');
+if (menuOverlay) {
+  menuOverlay.addEventListener('click', () => setMobileMenu(false));
+}
+if (menuMount) {
+  menuMount.addEventListener('click', (e) => {
+    if (e.target.closest('a.nav-link')) setMobileMenu(false);
+  });
 }
