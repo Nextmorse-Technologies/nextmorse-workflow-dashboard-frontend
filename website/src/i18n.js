@@ -66,6 +66,16 @@ const STRINGS = {
   'Give a yearly price in NPR.': 'रू मा वार्षिक मूल्य दिनुहोस्।',
   'Remove': 'हटाउनुहोस्',
   'Cancel': 'रद्द गर्नुहोस्',
+  // Clients (+Client button) — chrome only.
+  // Client names and URLs are the site record and stay in English.
+  'Add Client': 'ग्राहक थप्नुहोस्',
+  'Add a client': 'ग्राहक थप्नुहोस्',
+  'Add another client.': 'अर्को ग्राहक थप्नुहोस्।',
+  'Client name': 'ग्राहकको नाम',
+  'Website URL': 'वेबसाइट URL',
+  'Logo URL (optional)': 'लोगो URL (वैकल्पिक)',
+  'Give the client a name.': 'ग्राहकलाई नाम दिनुहोस्।',
+  'Give a website URL.': 'वेबसाइट URL दिनुहोस्।',
   // Menu (the top navigation) — chrome only.
   // Menu labels and links are the site record and stay in English.
   'Label': 'लेबल',

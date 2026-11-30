@@ -136,8 +136,8 @@ PAGES = [
     ('about-us', '/about-us.html',
      'About Nextmorse Technologies — IT Company in Kathmandu, Nepal',
      'About Nextmorse Technologies — IT Company in Kathmandu, Nepal',
-     'About Nextmorse Technologies Pvt. Ltd., established 2010 in Kathmandu, Nepal — offering world-class information technology services.',
-     'Nextmorse, about, IT company, Kathmandu, Nepal, established 2010',
+     'About Nextmorse Technologies Pvt. Ltd., established 2017 in Kathmandu, Nepal — offering world-class information technology services.',
+     'Nextmorse, about, IT company, Kathmandu, Nepal, established 2017',
      'About Nextmorse', 'published'),
     ('services', '/service.html',
      'IT Services — Web, Mobile, Hosting & Digital Marketing | Nextmorse',
@@ -407,12 +407,16 @@ FAQS = [
 MENU_ITEMS = [
     # label, href, sort_order
     # The top navigation: one item per homepage section, in page
-    # order — Home, Clients, About, Services, Values, Packages,
+    # order — Home, Clients, About, Services, Process, Packages,
     # Testimonials, Contact. Everything stays on the homepage
     # (one-pager) — every item just scrolls the page up and down,
     # so Home points at #top (the top of the page) instead of
     # reloading index.html. Clients is the "Our Clients" logos
-    # strip (id="clients", added to index.html). Testimonials
+    # strip (id="clients", added to index.html). "Process" was
+    # "Values" (Bijaya, 30 Nov 2026) — the section it points at
+    # (id="value") is the process section ("Our Streamlined
+    # process for excellent performance"), not a values section.
+    # Testimonials
     # points at the carousel (#testimonials) — the section itself
     # has no id, but the carousel inside it does. "Package" is now
     # "Packages" and "Product" is now "Services", matching the
@@ -424,7 +428,7 @@ MENU_ITEMS = [
     ('Clients', '#clients', 2),
     ('About', '#about-us', 3),
     ('Services', '#service', 4),
-    ('Values', '#value', 5),
+    ('Process', '#value', 5),
     ('Packages', '#packages', 6),
     ('Testimonials', '#testimonials', 7),
     ('Contact', '#contact', 8),
@@ -433,7 +437,7 @@ MENU_ITEMS = [
 SITE_SETTINGS = [
     ('site_name', 'Nextmorse Technologies Pvt. Ltd.', 'Company name'),
     ('tagline', "We've got IT covered", 'Homepage tagline'),
-    ('founded_year', '2010', 'Year the company was established'),
+    ('founded_year', '2017', 'Year the company was established'),
     ('phone_primary', '+977 984-3714666', 'Main phone number'),
     ('phone_secondary', '+977 01-4534010', 'Office phone number'),
     ('email', 'nextmorse@gmail.com', 'Contact email'),

@@ -14,6 +14,13 @@ import websiteData from '../websiteData.json';
  *    directions on the map" link.
  *  - Canada office (Winnipeg branch): 71 Braswell Bay, Winnipeg,
  *    Manitoba R3X 2B6, Canada — phone.
+ *    (Bijaya, 30 Nov 2026 — FINAL: the Canada phone
+ *    +1 431 688-7717 STAYS in the contact block, as it was. The
+ *    WhatsApp number +977 984-3714666 is used everywhere ELSE —
+ *    site, meta, JSON-LD telephone — but the contact block shows
+ *    both offices' phones. This restores the Canada phone after
+ *    Bijaya's "WhatsApp everywhere, including contact" was
+ *    corrected — the Canada phone stays.)
  * The old Kamal Marg, Kamalpokhari address is NOT used (it was the
  * old office). The logo image is generated from the media BLOBs.
  * The contact form (FormKeep) stays static HTML — only the

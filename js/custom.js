@@ -1,8 +1,8 @@
 /*
 
-Template: Hi-soft - IT Solutions and Services Company HTML5 Template
-Author: potenzaglobalsolutions
-Design and Developed by: potenzaglobalsolutions.com
+Template: Nextmorse
+Author: Nextmorse
+Design and Developed by: Nextmorse
 
 NOTE: This file contains all scripts for the actual Template.
 
@@ -381,6 +381,13 @@ POTENZA.pricingtabs = function () {
   /****************************************************
        WhatsApp Button
   ****************************************************/
+  /* Footer copyright year — always the current year, so it never
+     goes stale. The footer shows the year in #copyright-year. */
+  POTENZA.copyrightYear = function () {
+    var el = document.getElementById('copyright-year');
+    if (el) el.textContent = new Date().getFullYear();
+  };
+
   POTENZA.whatsappButton = function () {
     // Floating WhatsApp button for customer service and support.
     // Opens WhatsApp to the Nextmorse number +977 984-3714666.
@@ -415,6 +422,7 @@ POTENZA.pricingtabs = function () {
     POTENZA.counters(),
     POTENZA.dropdownmenu(),
     POTENZA.goToTop(),
+    POTENZA.copyrightYear(),
     POTENZA.whatsappButton(),
     POTENZA.countdownTimer(),
     POTENZA.mediaPopups(),
