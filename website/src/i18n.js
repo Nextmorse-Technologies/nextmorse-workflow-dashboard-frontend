@@ -66,6 +66,16 @@ const STRINGS = {
   'Give a yearly price in NPR.': 'रू मा वार्षिक मूल्य दिनुहोस्।',
   'Remove': 'हटाउनुहोस्',
   'Cancel': 'रद्द गर्नुहोस्',
+  // Menu (the top navigation) — chrome only.
+  // Menu labels and links are the site record and stay in English.
+  'Label': 'लेबल',
+  'Link': 'लिङ्क',
+  'Add menu item': 'मेनु आइटम थप्नुहोस्',
+  'Edit menu item': 'मेनु आइटम सम्पादन गर्नुहोस्',
+  'Reset menu item': 'मेनु आइटम रिसेट गर्नुहोस्',
+  'Save': 'सेभ गर्नुहोस्',
+  'Add': 'थप्नुहोस्',
+  'Remove menu item': 'मेनु आइटम हटाउनुहोस्',
 };
 
 export function translate(key, locale, vars) {

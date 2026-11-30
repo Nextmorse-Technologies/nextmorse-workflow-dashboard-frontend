@@ -5705,3 +5705,122 @@ border-right: 54px solid #022d62; }
     line-height: 30px; } }
 
 /*# sourceMappingURL=../css/style.css.map */
+
+/*=================================
+  iPhone-style mobile menu (slide-in panel)
+  ONLY on mobile and tablet (below the xl breakpoint, where the
+  navbar collapses): the menu slides in from the right like an
+  iPhone app menu, instead of dropping down below the navbar.
+  The panel is driven by the `mobile-menu-open` class on <body>
+  (toggled by the hamburger / close button / overlay — see
+  website/src/pricing.jsx), NOT by Bootstrap's collapse, so
+  there is no height animation fighting the slide. On desktop
+  (xl and up, 1200px+) none of this applies: the navbar stays
+  the normal horizontal bar. */
+.mobile-menu-close,
+.mobile-menu-overlay {
+  display: none; }
+
+@media (max-width: 1199.98px) {
+  /* The hamburger sits top-right, as on mobile (the site's
+     own 991px rule only covers phones/portrait tablets). */
+  .navbar-toggler {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    -webkit-transform: translateY(-50%);
+            transform: translateY(-50%);
+    color: #022d62;
+    border-color: #022d62; }
+  /* The panel: fixed to the right, full height, off-canvas until open. */
+  .header .navbar-collapse {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: auto;
+    width: min(320px, 85vw);
+    height: 100%;
+    max-height: 100vh;
+    background: #ffffff;
+    z-index: 1050;
+    padding: 64px 20px 20px;
+    -webkit-box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.25);
+    -webkit-transform: translateX(102%);
+            transform: translateX(102%);
+    -webkit-transition: -webkit-transform 0.32s ease;
+            transition: transform 0.32s ease;
+    display: block !important;
+    overflow-y: auto; }
+  body.mobile-menu-open .header .navbar-collapse {
+    -webkit-transform: translateX(0);
+            transform: translateX(0); }
+  /* Links stack vertically with large touch targets. */
+  .header .navbar-collapse .navbar-nav {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    width: 100%; }
+  .header .navbar-collapse .navbar-nav .nav-link {
+    padding: 14px 10px;
+    font-size: 18px;
+    border-bottom: 1px solid #eeeeee; }
+  .header .navbar-collapse .navbar-nav .nav-item:last-child .nav-link {
+    border-bottom: none; }
+  /* Close button, top-right of the panel. */
+  .mobile-menu-close {
+    display: block;
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 34px;
+    line-height: 1;
+    color: #022d62;
+    cursor: pointer;
+    padding: 4px 8px; }
+  /* Dimmed overlay behind the panel; tapping it closes the menu. */
+  .mobile-menu-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1040;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-transition: opacity 0.32s ease;
+            transition: opacity 0.32s ease; }
+  body.mobile-menu-open .mobile-menu-overlay {
+    opacity: 1;
+    pointer-events: auto; }
+  /* The +Add form in the panel: full width, no dropdown positioning. */
+  .header .navbar-collapse .menu-add-panel {
+    position: static;
+    -webkit-transform: none;
+            transform: none;
+    -webkit-box-shadow: none;
+            box-shadow: none;
+    border: 1px solid #eeeeee;
+    margin-top: 10px; }
+}
+
+/* Menu edit/remove buttons (the ✎ and × next to a nav item,
+ * signed in only): small plain icon buttons, not default browser
+ * buttons. They sit inline after the nav link, on desktop and
+ * in the mobile slide-in panel alike. */
+.header .navbar-nav .menu-edit,
+.header .navbar-nav .menu-remove {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #022d62;
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 3px;
+  vertical-align: middle; }
+.header .navbar-nav .menu-edit:hover,
+.header .navbar-nav .menu-remove:hover {
+  color: #f58020; }

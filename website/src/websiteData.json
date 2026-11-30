@@ -514,6 +514,28 @@
       "photoPath": "images/avatar/pawan.png"
     }
   ],
+  "menuItems": [
+    {
+      "id": "home",
+      "label": "Home",
+      "href": "#top"
+    },
+    {
+      "id": "package",
+      "label": "Package",
+      "href": "#packages"
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "href": "#service"
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
   "media": [
     {
       "id": "images-about-03",
@@ -1170,7 +1192,7 @@
       "mimeType": "image/svg+xml",
       "sizeBytes": 7344,
       "altText": null,
-      "usedOn": "about-us.html, blog-detail.html, blog.html, careers.html, case-study-single-02.html, case-study-single.html, case-study.html, contact.html, elements.html, faq.html, index.html, login.html, mission-vision.html, our-team.html, our-value.html, pricing.html, service-detail.html, service.html, testimonials.html"
+      "usedOn": "about-us.html, blog-detail.html, blog.html, careers.html, case-study-single-02.html, case-study-single.html, case-study.html, contact.html, elements.html, faq.html, login.html, mission-vision.html, our-team.html, our-value.html, pricing.html, service-detail.html, service.html, testimonials.html"
     },
     {
       "id": "images-project-02",

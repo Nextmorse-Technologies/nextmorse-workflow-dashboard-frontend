@@ -404,6 +404,20 @@ FAQS = [
      'It is truly amazing the damage that we, as parents, can inflict on our children. So why do we do it? For the most part, we do it out of ignorance.'),
 ]
 
+MENU_ITEMS = [
+    # label, href, sort_order
+    # The top navigation: Home, Package, Product, Contact.
+    # Everything stays on the homepage (one-pager) — every item
+    # just scrolls the page up and down, so Home points at #top
+    # (the top of the page) instead of reloading index.html.
+    # Product points at the Services section (#service) — that is
+    # where the products/services Nextmorse offers are shown.
+    ('Home', '#top', 1),
+    ('Package', '#packages', 2),
+    ('Product', '#service', 3),
+    ('Contact', '#contact', 4),
+]
+
 SITE_SETTINGS = [
     ('site_name', 'Nextmorse Technologies Pvt. Ltd.', 'Company name'),
     ('tagline', "We've got IT covered", 'Homepage tagline'),
@@ -491,6 +505,10 @@ def main():
         'VALUES (?, ?, ?, ?, ?, ?, ?)',
         [(name, role, company, quote, photo, order, 'published')
          for (name, role, company, quote, photo, order) in TESTIMONIALS])
+
+    conn.executemany(
+        'INSERT INTO menu_items (label, href, sort_order, status) VALUES (?, ?, ?, ?)',
+        [(label, href, order, 'published') for (label, href, order) in MENU_ITEMS])
 
     conn.executemany(
         'INSERT INTO site_settings (key, value, description) VALUES (?, ?, ?)',

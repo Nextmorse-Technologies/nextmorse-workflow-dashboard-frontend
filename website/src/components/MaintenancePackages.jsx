@@ -50,7 +50,7 @@ function PackageCard({ pkg, signedIn, onRemove }) {
             <li key={f}>{f}</li>
           ))}
         </ul>
-        <a href="/contact.html" className="btn btn-light-round btn-round">
+        <a href="#contact" className="btn btn-light-round btn-round">
           {t('Select Plan')}
           <i className="fas fa-arrow-right pl-3"></i>
         </a>
