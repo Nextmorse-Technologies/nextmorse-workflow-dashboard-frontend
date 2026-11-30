@@ -14,7 +14,7 @@
     "build": "vite build",
     "dev": "vite",
     "preview": "vite preview",
-    "prebuild": "python3 ../data/build-website-data.py && python3 ../data/build-website-head.py"
+    "prebuild": "python3 ../data/build-website-data.py && python3 ../data/build-website-head.py && python3 ../data/build-website-body.py"
   },
   "type": "module",
   "version": "1.0.0"
