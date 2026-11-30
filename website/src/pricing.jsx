@@ -7,6 +7,8 @@ import MaintenancePackages from './components/MaintenancePackages.jsx';
 import Services from './components/Services.jsx';
 import Testimonials from './components/Testimonials.jsx';
 import ContactInfo from './components/ContactInfo.jsx';
+import ClientsAdd from './components/ClientsAdd.jsx';
+import { appendAddedClientsToCarousel } from './clientsData.js';
 
 /* Website React — the homepage's React components, mounted on the
  * public website (index.html and pricing.html).
@@ -41,6 +43,14 @@ import ContactInfo from './components/ContactInfo.jsx';
  *   section's right column on the homepage). The contact form
  *   (FormKeep) stays static HTML — only the contact info (both
  *   offices) is rendered from the database.
+ * - ClientsAdd mounts into <div id="clients-add"> (the Clients
+ *   section, next to "Join the List"). The 8 client logos stay
+ *   static HTML in index.html — this only adds the +Client button
+ *   (signed in only, same pattern as the packages +Add) and the
+ *   form to add more clients, kept in localStorage. Clients added
+ *   earlier are appended to the carousel synchronously below, so
+ *   they are in the DOM before Owl Carousel initialises on
+ *   document ready — same timing as the Testimonials flushSync.
  *
  * The only login touchpoint is the +Add button on the packages:
  * signed in is the same session the dashboard uses (the token
@@ -60,6 +70,14 @@ try {
 } catch {
   signedIn = false;
 }
+
+/* Clients added earlier (+Client, localStorage) go into the
+ * carousel now, synchronously — before Owl Carousel initialises
+ * on document ready, so they are part of the carousel from the
+ * start. Runs at the top level (not in a React effect) for the
+ * timing: this script loads at the end of <body>, before the
+ * document-ready callbacks that initialise Owl. */
+appendAddedClientsToCarousel();
 
 const menuMount = document.getElementById('main-menu');
 if (menuMount) {
@@ -110,6 +128,17 @@ if (contactMount) {
   createRoot(contactMount).render(
     <React.StrictMode>
       <ContactInfo />
+    </React.StrictMode>,
+  );
+}
+
+const clientsAddMount = document.getElementById('clients-add');
+if (clientsAddMount) {
+  createRoot(clientsAddMount).render(
+    <React.StrictMode>
+      <LocaleProvider>
+        <ClientsAdd signedIn={signedIn} />
+      </LocaleProvider>
     </React.StrictMode>,
   );
 }

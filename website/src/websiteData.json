@@ -315,7 +315,7 @@
     "country": "Nepal",
     "email": "nextmorse@gmail.com",
     "email_contact": "letstalk@Nextmorse.com",
-    "founded_year": "2010",
+    "founded_year": "2017",
     "phone_canada": "+1 431 688-7717",
     "phone_primary": "+977 984-3714666",
     "phone_secondary": "+977 01-4534010",
@@ -328,8 +328,8 @@
       "id": "home",
       "url": "/index.html",
       "title": "Nextmorse Technologies — We've got IT covered",
-      "metaTitle": "Nextmorse Technologies — We've got IT covered",
-      "metaDescription": "Nextmorse Technologies Pvt. Ltd. — IT services, web development, hosting and digital marketing in Kathmandu, Nepal. We've got IT covered.",
+      "metaTitle": "Nextmorse Technologies | Web Development, Digital Marketing & IT Services in Nepal",
+      "metaDescription": "Nextmorse Technologies builds websites, web apps and digital marketing for businesses in Nepal and Canada. Web development, hosting, maintenance and SEO — we've got IT covered.",
       "h1": "We've got IT covered.",
       "status": "published"
     },
@@ -338,7 +338,7 @@
       "url": "/about-us.html",
       "title": "About Nextmorse Technologies — IT Company in Kathmandu, Nepal",
       "metaTitle": "About Nextmorse Technologies — IT Company in Kathmandu, Nepal",
-      "metaDescription": "About Nextmorse Technologies Pvt. Ltd., established 2010 in Kathmandu, Nepal — offering world-class information technology services.",
+      "metaDescription": "About Nextmorse Technologies Pvt. Ltd., established 2017 in Kathmandu, Nepal — offering world-class information technology services.",
       "h1": "About Nextmorse",
       "status": "published"
     },
@@ -455,7 +455,7 @@
       "url": "/contact.html",
       "title": "Contact Nextmorse Technologies — Kathmandu, Nepal",
       "metaTitle": "Contact Nextmorse Technologies — Kathmandu, Nepal",
-      "metaDescription": "Contact Nextmorse Technologies Pvt. Ltd. in Kamalpokhari, Kathmandu — phone +977 984-3714666, email nextmorse@gmail.com.",
+      "metaDescription": "Talk to Nextmorse Technologies — HQ Shanti Niketan Marg, Gairidhara, Kathmandu; Canada office Winnipeg. Email letstalk@Nextmorse.com.",
       "h1": "Contact us",
       "status": "published"
     },
@@ -536,8 +536,8 @@
       "href": "#service"
     },
     {
-      "id": "values",
-      "label": "Values",
+      "id": "process",
+      "label": "Process",
       "href": "#value"
     },
     {
