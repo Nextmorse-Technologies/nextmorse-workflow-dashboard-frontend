@@ -5718,10 +5718,25 @@ border-right: 54px solid #022d62; }
   (xl and up, 1200px+) none of this applies: the navbar stays
   the normal horizontal bar. */
 .mobile-menu-close,
-.mobile-menu-overlay {
+.mobile-menu-overlay,
+.mobile-menu-float {
   display: none; }
 
 @media (max-width: 1199.98px) {
+  /* BUG FIX — the top menu stops working after scrolling: when the
+     page scrolls past 300px the header gains .sticky-top, whose
+     slide-down animation (fill mode "both") leaves a transform
+     (translateY(0)) on .header. A non-none transform makes the
+     header a containing block for fixed descendants, so the
+     slide-in panel (position: fixed, inside .header) stops
+     positioning against the viewport and is clipped to the
+     header's thin strip — the menu looks dead. Disabling the
+     animation below xl leaves the header with no transform, so
+     the panel stays viewport-fixed. The header still sticks
+     (position: fixed); it just appears without the slide. */
+  .header.sticky-top {
+    -webkit-animation: none;
+            animation: none; }
   /* The hamburger sits top-right, as on mobile (the site's
      own 991px rule only covers phones/portrait tablets). */
   .navbar-toggler {
@@ -5796,6 +5811,44 @@ border-right: 54px solid #022d62; }
   body.mobile-menu-open .mobile-menu-overlay {
     opacity: 1;
     pointer-events: auto; }
+  /* Floating menu button: a round button that floats like the
+     WhatsApp button (bottom-left), opening the slide-in menu.
+     It sits directly above the WhatsApp button (30px + 56px +
+     14px gap = 100px from the bottom) so the two never overlap.
+     Navy, matching the site. It is a direct child of <body>,
+     so the sticky header's transform cannot trap it. When the
+     menu is open it shows a × (tap again to close); otherwise
+     it shows the bars icon. z-index 1060 keeps it tappable
+     above the panel (1050) and the overlay (1040). */
+  .mobile-menu-float {
+    display: inline-flex;
+    position: fixed;
+    left: 30px;
+    bottom: 100px;
+    z-index: 1060;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #022d62;
+    color: #ffffff;
+    border: none;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    line-height: 1;
+    -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    cursor: pointer; }
+  .mobile-menu-float:hover,
+  .mobile-menu-float:focus {
+    background: #0a3a7a;
+    color: #ffffff; }
+  .mobile-menu-float-close-icon {
+    display: none; }
+  body.mobile-menu-open .mobile-menu-float-open-icon {
+    display: none; }
+  body.mobile-menu-open .mobile-menu-float-close-icon {
+    display: inline; }
   /* The +Add form in the panel: full width, no dropdown positioning. */
   .header .navbar-collapse .menu-add-panel {
     position: static;

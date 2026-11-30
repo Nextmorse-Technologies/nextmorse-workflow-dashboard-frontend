@@ -68,6 +68,13 @@
     <!-- Mobile menu overlay (iPhone-style slide-in): dims the page
          behind the slide-in menu panel. Tapping it closes the menu. -->
     <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+    <!-- Floating menu button (mobile/tablet only): a round button
+         that floats like the WhatsApp button and opens the iPhone
+         slide-in menu. It is a direct child of <body> (NOT inside
+         the header), so it keeps working after scrolling — the
+         sticky header's animation transform cannot trap it the way
+         it traps the navbar's panel. Tapping it toggles the menu. -->
+    <button type="button" class="mobile-menu-float" id="mobile-menu-float" aria-label="Open menu"><i class="fas fa-bars mobile-menu-float-open-icon"></i><i class="fas fa-times mobile-menu-float-close-icon"></i></button>
     <!--=================================
     header -->
     
