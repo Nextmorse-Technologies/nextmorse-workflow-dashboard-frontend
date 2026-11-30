@@ -120,12 +120,23 @@ if (contactMount) {
  * the links down below the navbar). The hamburger opens it, the
  * × button and the dimmed overlay close it, and tapping a menu
  * link closes it too (the page is a one-pager, so the link just
- * scrolls to its section). This is plain DOM wiring, not React:
- * the toggler, close button and overlay are static HTML in
- * index.html. On desktop the toggler is hidden by Bootstrap
- * (navbar-expand-lg), so none of this runs there. */
+ * scrolls to its section). The floating menu button (a round
+ * button that floats like the WhatsApp button, bottom-left) also
+ * opens it — it toggles the menu — and because it is a direct
+ * child of <body> it keeps working after scrolling, unlike the
+ * navbar's panel, which the sticky header's animation transform
+ * used to trap (see the .header.sticky-top animation override
+ * in css/style.css). This is plain DOM wiring, not React: the
+ * toggler, close button, overlay and floating button are static
+ * HTML in index.html. On desktop the toggler and the floating
+ * button are hidden by CSS (below xl only), so none of this
+ * runs there. */
 function setMobileMenu(open) {
   document.body.classList.toggle('mobile-menu-open', open);
+  const floatBtn = document.getElementById('mobile-menu-float');
+  if (floatBtn) {
+    floatBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  }
 }
 const menuToggle = document.getElementById('mobile-menu-toggle');
 if (menuToggle) {
@@ -138,6 +149,12 @@ if (menuClose) {
 const menuOverlay = document.getElementById('mobile-menu-overlay');
 if (menuOverlay) {
   menuOverlay.addEventListener('click', () => setMobileMenu(false));
+}
+const menuFloat = document.getElementById('mobile-menu-float');
+if (menuFloat) {
+  menuFloat.addEventListener('click', () => {
+    setMobileMenu(!document.body.classList.contains('mobile-menu-open'));
+  });
 }
 if (menuMount) {
   menuMount.addEventListener('click', (e) => {
