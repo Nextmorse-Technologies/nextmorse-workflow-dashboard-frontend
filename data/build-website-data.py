@@ -138,7 +138,9 @@ testimonials = [{
 )]
 
 # --- Menu items ---
-# The top navigation: Home, Package, Product, Contact. The menu follows
+# The top navigation: one item per homepage section, in page order
+# (Home, Clients, About, Services, Values, Packages, Testimonials,
+# Contact). The menu follows
 # the same pattern as the maintenance packages — the built-in items live
 # in website.sqlite (menu_items table) and are rendered from it; extra
 # items can be added on the site itself when logged in (kept in the
