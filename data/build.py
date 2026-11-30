@@ -448,6 +448,14 @@ SITE_SETTINGS = [
     ('city', 'Kathmandu', 'City'),
     ('country', 'Nepal', 'Country'),
     ('principles', 'Invest, Invent, Innovate, Integrate', 'The 4IN principles'),
+    # SEO content — all SEO content comes from the database (Bijaya,
+    # 30 Nov 2026), not hardcoded in the pages. The head builder
+    # (data/build-website-head.py) reads these from site_settings.
+    ('author', 'Nextmorse', 'Author meta tag (Bijaya\'s word — not "Nextmorse Technologies")'),
+    ('base_url', 'https://stalwart-clafoutis-cd0ffe.netlify.app', 'Canonical / Open Graph / JSON-LD base URL — the Netlify URL for now; switches to https://nextmorse.com/ when the build version goes there (Bijaya)'),
+    ('og_image', 'images/nextmorselogo.png', 'Open Graph / Twitter image path (the logo for now; a designed social card only if Bijaya wants it)'),
+    ('robots', 'index, follow', 'Robots meta tag'),
+    ('founding_date', '2017-11-02', 'Incorporation date for the JSON-LD foundingDate (paper fact, 2 Nov 2017)'),
 ]
 
 
@@ -530,6 +538,30 @@ def main():
         'INSERT INTO site_settings (key, value, description) VALUES (?, ?, ?)',
         SITE_SETTINGS)
 
+    # Homepage content (Bijaya, 30 Nov 2026: everything on the
+    # homepage goes to the database). The seed lists live in
+    # data/add-homepage-tables.py (the same file that adds these
+    # tables to an existing database); load it by path because the
+    # filename has hyphens and cannot be imported normally.
+    import importlib.util
+    _spec = importlib.util.spec_from_file_location(
+        "add_homepage_tables",
+        os.path.join(HERE, "add-homepage-tables.py"))
+    _mod = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_mod)
+    conn.executemany(
+        'INSERT INTO clients (name, website_url, logo_path, sort_order, status)'
+        ' VALUES (?, ?, ?, ?, ?)', _mod.CLIENTS)
+    conn.executemany(
+        'INSERT INTO process_steps (step_number, title, description, sort_order)'
+        ' VALUES (?, ?, ?, ?)', _mod.PROCESS_STEPS)
+    conn.executemany(
+        'INSERT INTO about_cards (title, text, image_path, link_href, link_text, layout, sort_order)'
+        ' VALUES (?, ?, ?, ?, ?, ?, ?)', _mod.ABOUT_CARDS)
+    conn.executemany(
+        'INSERT INTO homepage_text (key, value) VALUES (?, ?)',
+        _mod.HOMEPAGE_TEXT)
+
     stored, skipped, missing = load_media(conn)
     print(f'media stored as BLOBs: {stored} files')
     if missing:
@@ -540,7 +572,9 @@ def main():
     counts = {}
     for table in ('pages', 'services', 'packages', 'package_features',
                   'blog_posts', 'faqs', 'testimonials', 'team_members',
-                  'case_studies', 'site_settings', 'media'):
+                  'case_studies', 'site_settings', 'media',
+                  'clients', 'process_steps', 'about_cards',
+                  'homepage_text'):
         counts[table] = conn.execute(f'SELECT COUNT(*) FROM {table}').fetchone()[0]
     fk = conn.execute('PRAGMA foreign_key_check').fetchall()
     integrity = conn.execute('PRAGMA integrity_check').fetchone()[0]

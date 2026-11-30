@@ -140,6 +140,51 @@ CREATE TABLE site_settings (
   description TEXT
 );
 
+/* Homepage content — every section of the single-page homepage,
+ * driven from the database (Bijaya, 30 Nov 2026: everything on the
+ * homepage goes to the database). The body builder
+ * (data/build-website-body.py) reads these tables and writes the
+ * content into index.html between markers. The clients table holds
+ * the 8 displayed clients (the carousel items); the 7th row is a
+ * placeholder slot (blank logo, link "#"), not a real client. The
+ * homepage_text table holds the one-off texts (hero, headings,
+ * buttons, footer, social links, contact form) as key/value rows. */
+CREATE TABLE clients (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT NOT NULL DEFAULT '',
+  website_url TEXT NOT NULL DEFAULT '',
+  logo_path TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE process_steps (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  step_number INTEGER NOT NULL,
+  title TEXT NOT NULL DEFAULT '',
+  description TEXT NOT NULL DEFAULT '',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE about_cards (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT NOT NULL DEFAULT '',
+  text TEXT NOT NULL DEFAULT '',
+  image_path TEXT NOT NULL DEFAULT '',
+  link_href TEXT NOT NULL DEFAULT '',
+  link_text TEXT NOT NULL DEFAULT '',
+  layout TEXT NOT NULL DEFAULT 'image',
+  sort_order INTEGER NOT NULL DEFAULT 0,
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
+CREATE TABLE homepage_text (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'published'
+);
+
 CREATE INDEX idx_packages_group ON packages(package_group);
 CREATE INDEX idx_package_features_package ON package_features(package_id);
 CREATE INDEX idx_pages_status ON pages(status);

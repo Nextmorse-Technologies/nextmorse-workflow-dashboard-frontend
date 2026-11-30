@@ -37,6 +37,7 @@ Usage: run from anywhere; paths resolve relative to this file.
 Idempotent: running it twice gives the same index.html.
 """
 
+import argparse
 import html
 import json
 import re
@@ -44,9 +45,16 @@ import sqlite3
 import sys
 from pathlib import Path
 
-# The Netlify URL is the canonical/OG base for now (Bijaya, 30 Nov 2026).
-# When the project is finished and the build version goes to
-# nextmorse.com, change this one constant and re-run.
+# Fallbacks for the SEO config (used only when the database does
+# not have the site_settings keys yet — an older database). The
+# values themselves live in site_settings (Bijaya, 30 Nov 2026:
+# all SEO content comes from the database, not hardcoded in the
+# pages), and the head builder reads them from there. To change
+# one, update the site_settings row and re-run — no code change.
+# The base URL is the Netlify URL for now (Bijaya, 30 Nov 2026);
+# when the project is finished and the build version goes to
+# nextmorse.com, change the base_url row to https://nextmorse.com/
+# and re-run.
 BASE_URL = "https://stalwart-clafoutis-cd0ffe.netlify.app"
 AUTHOR = "Nextmorse"  # Bijaya's word — not "Nextmorse Technologies".
 OG_IMAGE_PATH = "images/nextmorselogo.png"
@@ -89,6 +97,30 @@ def split_canada_address(addr):
     return addr, "", "", "", "CA"
 
 
+def social_links(db):
+    """JSON-LD sameAs: the social profiles, from homepage_text (the
+    same source as the footer icons, so they agree). Order: LinkedIn,
+    Facebook, Instagram, X; only non-empty links are included.
+    Falls back to the hardcoded LinkedIn + Facebook if the
+    homepage_text table is not there yet (old database)."""
+    fallback = [
+        "https://www.linkedin.com/company/nextmorse-technologies",
+        "https://www.facebook.com/nextmorsetech",
+    ]
+    try:
+        rows = dict(db.execute(
+            "SELECT key, value FROM homepage_text WHERE status='published'"))
+    except sqlite3.OperationalError:
+        return fallback
+    links = []
+    for key in ("social.linkedin", "social.facebook",
+                "social.instagram", "social.x"):
+        url = (rows.get(key) or "").strip()
+        if url:
+            links.append(url)
+    return links or fallback
+
+
 def build_seo_block(db):
     settings = dict(db.execute(
         "SELECT key, value FROM site_settings").fetchall())
@@ -111,20 +143,29 @@ def build_seo_block(db):
         split_canada_address(settings.get("address_canada", "")))
     email = settings.get("email_contact") or settings.get("email", "")
     phone = settings.get("phone_primary", "")
-    og_image = f"{BASE_URL}/{OG_IMAGE_PATH}"
+    # SEO content comes from the database (Bijaya, 30 Nov 2026), not
+    # hardcoded in the pages. These site_settings keys hold it; each
+    # falls back to the constant below when the key is missing (an
+    # older database, before the keys were added).
+    base_url = settings.get("base_url", BASE_URL).rstrip("/")
+    author = settings.get("author", AUTHOR)
+    robots = settings.get("robots", ROBOTS)
+    og_image_path = settings.get("og_image", OG_IMAGE_PATH)
+    founding_date = settings.get("founding_date", FOUNDING_DATE)
+    og_image = f"{base_url}/{og_image_path}"
     logo = og_image
 
     lines = []
     lines.append(f'    <title>{esc(title)}</title>')
     lines.append(f'    <meta name="description" content="{esc(description)}" />')
     lines.append(f'    <meta name="keywords" content="{esc(keywords)}" />')
-    lines.append(f'    <meta name="author" content="{esc(AUTHOR)}" />')
-    lines.append(f'    <meta name="robots" content="{esc(ROBOTS)}" />')
-    lines.append(f'    <link rel="canonical" href="{esc(BASE_URL)}/" />')
+    lines.append(f'    <meta name="author" content="{esc(author)}" />')
+    lines.append(f'    <meta name="robots" content="{esc(robots)}" />')
+    lines.append(f'    <link rel="canonical" href="{esc(base_url)}/" />')
     lines.append('    <meta property="og:type" content="website" />')
     lines.append(f'    <meta property="og:title" content="{esc(title)}" />')
     lines.append(f'    <meta property="og:description" content="{esc(description)}" />')
-    lines.append(f'    <meta property="og:url" content="{esc(BASE_URL)}/" />')
+    lines.append(f'    <meta property="og:url" content="{esc(base_url)}/" />')
     lines.append(f'    <meta property="og:image" content="{esc(og_image)}" />')
     lines.append(f'    <meta property="og:site_name" content="{esc(og_site_name)}" />')
     lines.append('    <meta property="og:locale" content="en_US" />')
@@ -137,10 +178,10 @@ def build_seo_block(db):
         "@context": "https://schema.org",
         "@type": ["Organization", "LocalBusiness"],
         "name": site_name,
-        "url": f"{BASE_URL}/",
+        "url": f"{base_url}/",
         "logo": logo,
         "description": description,
-        "foundingDate": FOUNDING_DATE,
+        "foundingDate": founding_date,
         "address": [
             {
                 "@type": "PostalAddress",
@@ -159,10 +200,11 @@ def build_seo_block(db):
         ],
         "telephone": phone,
         "email": email,
-        "sameAs": [
-            "https://www.linkedin.com/company/nextmorse-technologies",
-            "https://www.facebook.com/nextmorsetech",
-        ],
+        # sameAs: the social profiles, from homepage_text (the same
+        # source as the footer icons, so they agree). Falls back to
+        # the hardcoded LinkedIn + Facebook if the homepage_text
+        # table is not there yet (old database).
+        "sameAs": social_links(db),
         "makesOffer": [
             {"@type": "Service", "name": name} for name in services
         ],
@@ -175,16 +217,22 @@ def build_seo_block(db):
 
 
 def main():
-    if not DB_PATH.exists():
-        raise SystemExit(f"database not found: {DB_PATH}")
-    if not INDEX_PATH.exists():
-        raise SystemExit(f"index.html not found: {INDEX_PATH}")
-    with sqlite3.connect(DB_PATH) as db:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", default=str(DB_PATH))
+    ap.add_argument("--html", default=str(INDEX_PATH))
+    args = ap.parse_args()
+    db_path = Path(args.db)
+    index_path = Path(args.html)
+    if not db_path.exists():
+        raise SystemExit(f"database not found: {db_path}")
+    if not index_path.exists():
+        raise SystemExit(f"index.html not found: {index_path}")
+    with sqlite3.connect(db_path) as db:
         block = build_seo_block(db)
-    text = INDEX_PATH.read_text(encoding="utf-8")
+    text = index_path.read_text(encoding="utf-8")
     if BEGIN not in text or END not in text:
         raise SystemExit(
-            f"{INDEX_PATH} has no {BEGIN} / {END} markers — "
+            f"{index_path} has no {BEGIN} / {END} markers — "
             "add them around the SEO tags in <head> first.")
     pattern = re.compile(
         re.escape(BEGIN) + r".*?" + re.escape(END), re.DOTALL)
@@ -194,10 +242,10 @@ def main():
     if new_text == text:
         print("index.html head already up to date (no change).")
         return
-    INDEX_PATH.write_text(new_text, encoding="utf-8")
-    print(f"wrote SEO block into {INDEX_PATH} "
+    index_path.write_text(new_text, encoding="utf-8")
+    print(f"wrote SEO block into {index_path} "
           f"(title, description, keywords, author, robots, canonical, "
-          f"OG, Twitter, JSON-LD; base {BASE_URL}).")
+          f"OG, Twitter, JSON-LD).")
 
 
 if __name__ == "__main__":
