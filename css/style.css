@@ -5737,6 +5737,17 @@ border-right: 54px solid #022d62; }
   .header.sticky-top {
     -webkit-animation: none;
             animation: none; }
+  /* BUG FIX — the overlay was covering the panel: the overlay is a
+     direct child of <body> at z-index 1040, but the panel lives
+     inside .header, whose z-index is 9 at the top of the page and
+     999 once sticky — so the whole header (panel included) painted
+     BELOW the overlay. The drawer looked open, but every tap on a
+     menu link or the × landed on the overlay and just closed the
+     menu, so nothing scrolled. While the menu is open, lift the
+     header above the overlay (still below the floating button at
+     1060, which stays on top). */
+  body.mobile-menu-open .header {
+    z-index: 1055; }
   /* The hamburger sits top-right, as on mobile (the site's
      own 991px rule only covers phones/portrait tablets). */
   .navbar-toggler {
